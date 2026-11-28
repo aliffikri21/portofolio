@@ -1,0 +1,17 @@
+---
+import { projects } from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section id="karya" class="editorial-divider mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-20">
+  <SectionHeading
+    eyebrow="Karya Pilihan"
+    title="Proyek web yang sedang & telah dibangun."
+    description="Dua proyek website utama yang mencerminkan fokus saya pada pengembangan web dan pengalaman digital."
+  />
+
+  <div class="grid gap-6 md:grid-cols-2">
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </div>
+</section>

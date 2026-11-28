@@ -1,0 +1,91 @@
+---
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Ganti tema tampilan"
+  aria-pressed="false"
+  class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]"
+>
+  <!-- Sun icon (shown in dark mode to switch to light) -->
+  <svg
+    data-icon="sun"
+    class="h-4 w-4"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2"></path>
+    <path d="M12 20v2"></path>
+    <path d="m4.93 4.93 1.41 1.41"></path>
+    <path d="m17.66 17.66 1.41 1.41"></path>
+    <path d="M2 12h2"></path>
+    <path d="M20 12h2"></path>
+    <path d="m6.34 17.66-1.41 1.41"></path>
+    <path d="m19.07 4.93-1.41 1.41"></path>
+  </svg>
+
+  <!-- Moon icon (shown in light mode to switch to dark) -->
+  <svg
+    data-icon="moon"
+    class="hidden h-4 w-4"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+  </svg>
+</button>
+
+<style>
+  :global(html[data-theme='light']) [data-theme-toggle] [data-icon='sun'] {
+    display: none;
+  }
+  :global(html[data-theme='light']) [data-theme-toggle] [data-icon='moon'] {
+    display: block;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    function syncButtons(theme) {
+      var buttons = document.querySelectorAll('[data-theme-toggle]');
+      buttons.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+        btn.setAttribute(
+          'aria-label',
+          theme === 'light' ? 'Aktifkan mode gelap' : 'Aktifkan mode terang'
+        );
+      });
+    }
+
+    var current = document.documentElement.dataset.theme || 'dark';
+    syncButtons(current);
+
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!(target instanceof Element)) return;
+      var btn = target.closest('[data-theme-toggle]');
+      if (!btn) return;
+
+      var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch (e) {}
+      syncButtons(next);
+    });
+  })();
+</script>

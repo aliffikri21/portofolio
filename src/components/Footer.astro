@@ -1,0 +1,16 @@
+---
+import { profile } from '../data/profile';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="editorial-divider mx-auto max-w-5xl px-5 py-8 sm:px-8">
+  <div class="flex flex-col items-start justify-between gap-3 text-sm text-[var(--text-muted)] sm:flex-row sm:items-center">
+    <p>
+      &copy; {currentYear} <span class="font-semibold text-[var(--text-primary)]">{profile.name}</span>
+    </p>
+    <p class="font-editorial-serif text-base italic">
+      {profile.role}
+    </p>
+  </div>
+</footer>
