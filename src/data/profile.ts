@@ -12,7 +12,11 @@ export interface SocialLink {
 export interface ExperienceItem {
   role: string;
   organization: string;
-  summary: string;
+  employmentType?: string;
+  location?: string;
+  period?: string;
+  accentColor?: 'yellow' | 'blue' | 'mint' | 'coral' | 'purple';
+  summary?: string;
   highlights: string[];
 }
 
@@ -127,18 +131,70 @@ export const profile: ProfileData = {
     ],
   },
   experience: {
-    eyebrow: 'Pengalaman Lapangan',
-    heading: 'Dari alur acara langsung ke produk digital.',
+    eyebrow: 'Pengalaman Kerja',
+    heading: 'Perjalanan kerja, magang, dan proyek lapangan.',
     items: [
       {
-        role: 'Freelance Photobooth Crew',
-        organization: 'RUANGTEMU PHOTOBOOTH',
-        summary:
-          'Terlibat langsung dalam operasional acara photobooth—pengalaman lapangan yang ikut membentuk pemahaman saya tentang alur pengguna, keandalan perangkat, dan kebutuhan layanan interaktif.',
+        role: 'Branch Asset & General Services',
+        organization: 'PT. Sumber Alfaria Trijaya, Tbk.',
+        employmentType: 'Internship',
+        location: 'Palopo',
+        period: '15 Des 2025 – 16 Mar 2026',
+        accentColor: 'blue',
         highlights: [
-          'Penyiapan dan pengecekan perangkat keras sebelum acara dimulai',
-          'Komunikasi langsung dengan klien serta pengarahan pose bagi tamu',
-          'Pengelolaan alur cetak foto dan pemeliharaan dasar peralatan',
+          'Mengelola dan mengawasi seluruh aset cabang (bangunan, kendaraan operasional, peralatan kantor, dan inventaris) agar tercatat dan terkontrol.',
+          'Melakukan pendataan, monitoring, serta rekonsiliasi aset berkala antara data fisik dan sistem administrasi perusahaan.',
+          'Mengkoordinasikan pengadaan, distribusi, mutasi, penghapusan aset, perawatan fasilitas cabang, serta koordinasi dengan vendor eksternal.',
+        ],
+      },
+      {
+        role: 'Photobooth Technical Development Consultant',
+        organization: 'Babysnap.id',
+        employmentType: 'Freelance',
+        location: 'Palopo',
+        period: 'Sept 2025 – Sekarang',
+        accentColor: 'yellow',
+        highlights: [
+          'Menginisiasi proses pembuatan unit box photobooth mulai dari desain, pemilihan material, hingga supervisi.',
+          'Menentukan, memilih, dan mengintegrasikan komponen hardware (kamera, sistem pencahayaan, printer foto, touchscreen, dan unit PC) agar bekerja optimal dan stabil.',
+        ],
+      },
+      {
+        role: 'Crew Photobooth',
+        organization: 'RUANGTEMU Photobooth',
+        employmentType: 'Freelance',
+        location: 'Palopo',
+        period: 'Des 2023 – Sekarang',
+        accentColor: 'purple',
+        highlights: [
+          'Menyiapkan, mengatur, dan mengoperasikan perangkat photobooth (kamera, pencahayaan, printer, dan properti) selama acara pernikahan, ulang tahun, seminar, dan acara perusahaan.',
+          'Berinteraksi dengan tamu untuk memberikan arahan pose dan pengalaman sesi foto yang menyenangkan.',
+          'Memantau kualitas hasil foto serta cetakan dan melakukan troubleshooting teknis di lapangan bila diperlukan.',
+        ],
+      },
+      {
+        role: 'Photographer',
+        organization: 'FIXCOLOUR Studio',
+        employmentType: 'Full Time',
+        location: 'Palopo',
+        period: 'Okt 2022 – Jan 2024',
+        accentColor: 'coral',
+        highlights: [
+          'Membuat dan mengelola arsip digital untuk penyimpanan dan distribusi foto secara efisien.',
+          'Berinteraksi dengan klien untuk memahami kebutuhan dan memberikan hasil yang memuaskan.',
+        ],
+      },
+      {
+        role: 'IT Support Internship',
+        organization: 'Gammara Hotel Makassar',
+        employmentType: 'Internship',
+        location: 'Makassar',
+        period: 'Okt 2021 – Jan 2022',
+        accentColor: 'mint',
+        highlights: [
+          'Teknisi instalasi kabel Fiber Optic (FO) serta instalasi Local Area Network (LAN) di beberapa area hotel.',
+          'Instalasi CCTV Dahua, konfigurasi IP CCTV, serta maintenance rutin Access Point indoor maupun outdoor.',
+          'Perbaikan PC staff hotel secara remote, merakit komputer untuk HOD Designer Graphic, serta tim dokumentasi malam tahun baru 2022.',
         ],
       },
     ],

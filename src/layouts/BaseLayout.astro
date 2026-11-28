@@ -42,19 +42,25 @@ const canonicalUrl = profile.seo.canonicalUrl.trim();
       rel="stylesheet"
     />
 
-    <!-- Prevent theme flash on first paint -->
+    <!-- Prevent theme flash & enable progressive scroll-reveal -->
     <script is:inline>
       (function () {
         try {
           var stored = localStorage.getItem('theme');
           if (stored === 'light' || stored === 'dark') {
             document.documentElement.dataset.theme = stored;
-            return;
+          } else {
+            var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+            document.documentElement.dataset.theme = prefersLight ? 'light' : 'dark';
           }
-          var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          document.documentElement.dataset.theme = prefersLight ? 'light' : 'dark';
         } catch (e) {
           document.documentElement.dataset.theme = 'dark';
+        }
+
+        var reducedMotion =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reducedMotion && 'IntersectionObserver' in window) {
+          document.documentElement.classList.add('js-reveal');
         }
       })();
     </script>
@@ -67,5 +73,29 @@ const canonicalUrl = profile.seo.canonicalUrl.trim();
       Lewati ke konten utama
     </a>
     <slot />
+
+    <script is:inline>
+      (function () {
+        if (!document.documentElement.classList.contains('js-reveal')) return;
+
+        var targets = document.querySelectorAll('[data-reveal]');
+        if (!targets.length) return;
+
+        var observer = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-revealed');
+              obs.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+        );
+
+        targets.forEach(function (el) {
+          observer.observe(el);
+        });
+      })();
+    </script>
   </body>
 </html>
