@@ -1,25 +1,132 @@
 ---
 import { projects } from '../data/projects';
 import ProjectCard from './ProjectCard.astro';
-import SectionHeading from './SectionHeading.astro';
+import DesignGallery from './DesignGallery.astro';
 ---
 
-<section id="karya" class="editorial-divider mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-20">
-  <div data-reveal>
-    <SectionHeading
-      eyebrow="Karya Pilihan"
-      title="Proyek web yang sedang & telah dibangun."
-      description="Dua proyek website utama yang mencerminkan fokus saya pada pengembangan web dan pengalaman digital."
-    />
+<section id="karya" class="editorial-divider mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 xl:px-16">
+  <!-- Editorial Split Section Header -->
+  <div data-reveal class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+    <div>
+      <p class="font-editorial-serif text-xl italic tracking-wide text-[var(--accent-blue)] sm:text-2xl">
+        proyek web
+      </p>
+      <h2 class="mt-1.5 text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+        Karya <span class="sticker-pill bg-[var(--accent-mint)]">pilihan</span>.
+      </h2>
+    </div>
+
+    <p class="max-w-md text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+      Dua proyek website utama yang mencerminkan fokus saya pada pengembangan web, antarmuka pengguna, dan pengalaman digital.
+    </p>
   </div>
 
-  <div class="grid gap-6 md:grid-cols-2">
+  <!-- Editorial Two-Column Project Rows -->
+  <div class="flex flex-col gap-14 lg:gap-16">
     {
       projects.map((project, index) => (
-        <div data-reveal="scale" data-reveal-delay={String(index + 1)}>
-          <ProjectCard project={project} />
+        <div data-reveal data-reveal-delay={String((index % 2) + 1)}>
+          <ProjectCard project={project} index={index} />
         </div>
       ))
     }
   </div>
+
+  <DesignGallery />
+
+  <!-- Fullscreen Preview Lightbox Modal -->
+  <div
+    id="project-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Pratinjau layar penuh"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-8"
+  >
+    <div class="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[var(--bg-surface)] shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3 sm:px-5">
+        <p id="lightbox-title" class="text-sm font-bold text-[var(--text-primary)]"></p>
+        <button
+          type="button"
+          id="lightbox-close"
+          aria-label="Tutup pratinjau"
+          class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-main)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)]"
+        >
+          <svg
+            class="h-4 w-4"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="overflow-auto bg-[var(--bg-main)] p-3 sm:p-5">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="mx-auto max-h-[75vh] w-auto rounded-xl object-contain"
+        />
+      </div>
+    </div>
+  </div>
 </section>
+
+<script is:inline>
+  (function () {
+    var modal = document.getElementById('project-lightbox');
+    var modalImg = document.getElementById('lightbox-img');
+    var modalTitle = document.getElementById('lightbox-title');
+    var closeBtn = document.getElementById('lightbox-close');
+    if (!modal || !modalImg || !modalTitle || !closeBtn) return;
+
+    var lastTrigger = null;
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    }
+
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!(target instanceof Element)) return;
+      var trigger = target.closest('[data-lightbox-src]');
+      if (!trigger) return;
+
+      var src = trigger.getAttribute('data-lightbox-src');
+      var alt = trigger.getAttribute('data-lightbox-alt') || '';
+      var title = trigger.getAttribute('data-lightbox-title') || '';
+      if (!src) return;
+
+      lastTrigger = trigger;
+      modalImg.setAttribute('src', src);
+      modalImg.setAttribute('alt', alt);
+      modalTitle.textContent = title;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  })();
+</script>

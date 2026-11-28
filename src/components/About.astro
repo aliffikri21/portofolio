@@ -10,9 +10,16 @@ const accentMap: Record<NonNullable<ExperienceItem['accentColor']>, string> = {
   coral: 'var(--accent-coral)',
   purple: 'var(--accent-purple)',
 };
+
+const skillGroupAccents = [
+  'var(--accent-blue)',
+  'var(--accent-coral)',
+  'var(--accent-mint)',
+  'var(--accent-purple)',
+];
 ---
 
-<section id="tentang" class="editorial-divider mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-20">
+<section id="tentang" class="editorial-divider mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 xl:px-16">
   <div data-reveal>
     <SectionHeading eyebrow={profile.about.eyebrow} title={profile.about.heading} />
   </div>
@@ -35,11 +42,15 @@ const accentMap: Record<NonNullable<ExperienceItem['accentColor']>, string> = {
         }
       </div>
 
-      <div class="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-main)] p-5">
-        <p class="text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
+      <div class="relative mt-8 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-main)] p-5">
+        <div
+          aria-hidden="true"
+          class="absolute top-0 bottom-0 left-0 w-1.5 bg-[var(--accent-yellow)]"
+        />
+        <span class="inline-block rounded-full bg-[var(--accent-yellow)] px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-[var(--accent-ink)] uppercase">
           Pendidikan
-        </p>
-        <p class="mt-1.5 text-base font-bold text-[var(--text-primary)]">
+        </span>
+        <p class="mt-2.5 text-base font-bold text-[var(--text-primary)]">
           {profile.education.program}
         </p>
         <p class="text-sm text-[var(--text-muted)]">{profile.education.institution}</p>
@@ -58,18 +69,38 @@ const accentMap: Record<NonNullable<ExperienceItem['accentColor']>, string> = {
 
       <div class="mt-5 space-y-4">
         {
-          profile.about.skills.map((group) => (
-            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-main)] p-4">
-              <p class="mb-2.5 text-xs font-semibold text-[var(--text-muted)]">{group.category}</p>
-              <ul class="flex flex-wrap gap-1.5">
-                {group.items.map((item) => (
-                  <li class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] sm:text-sm">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
+          profile.about.skills.map((group, index) => {
+            const accent = skillGroupAccents[index % skillGroupAccents.length];
+            return (
+              <div class="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-main)] p-4 pl-5">
+                <div
+                  aria-hidden="true"
+                  class="absolute top-0 bottom-0 left-0 w-1.5"
+                  style={`background-color: ${accent};`}
+                />
+                <div class="mb-3 flex items-center gap-2">
+                  <span
+                    class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent-ink)]"
+                    style={`background-color: ${accent};`}
+                  >
+                    {group.category}
+                  </span>
+                </div>
+                <ul class="flex flex-wrap gap-1.5">
+                  {group.items.map((item) => (
+                    <li class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--text-primary)] sm:text-sm">
+                      <span
+                        class="h-1.5 w-1.5 rounded-full"
+                        style={`background-color: ${accent};`}
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })
         }
       </div>
     </div>

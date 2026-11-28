@@ -57,6 +57,14 @@ const canonicalUrl = profile.seo.canonicalUrl.trim();
           document.documentElement.dataset.theme = 'dark';
         }
 
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        if (window.location.hash && window.location.hash !== '#') {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        window.scrollTo(0, 0);
+
         var reducedMotion =
           window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!reducedMotion && 'IntersectionObserver' in window) {
@@ -78,7 +86,7 @@ const canonicalUrl = profile.seo.canonicalUrl.trim();
       (function () {
         if (!document.documentElement.classList.contains('js-reveal')) return;
 
-        var targets = document.querySelectorAll('[data-reveal]');
+        var targets = document.querySelectorAll('[data-reveal], .editorial-divider');
         if (!targets.length) return;
 
         var observer = new IntersectionObserver(
@@ -92,8 +100,150 @@ const canonicalUrl = profile.seo.canonicalUrl.trim();
           { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
         );
 
+        window.addEventListener('pageshow', function () {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        });
+
         targets.forEach(function (el) {
           observer.observe(el);
+        });
+      })();
+
+      // Smooth eased anchor scrolling & gentle damped manual wheel scrolling
+      (function () {
+        var reducedMotion =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion) return;
+
+        function easeInOutCubic(t) {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        var anchorRafId = 0;
+        var wheelRafId = 0;
+        var targetY = window.scrollY || window.pageYOffset || 0;
+        var currentY = targetY;
+
+        function stopWheelLerp() {
+          if (wheelRafId) {
+            cancelAnimationFrame(wheelRafId);
+            wheelRafId = 0;
+          }
+        }
+
+        function smoothScrollTo(destY, customDuration) {
+          stopWheelLerp();
+          if (anchorRafId) cancelAnimationFrame(anchorRafId);
+          var startY = window.scrollY || window.pageYOffset || 0;
+          var diff = destY - startY;
+          if (Math.abs(diff) < 2) return;
+
+          var duration =
+            typeof customDuration === 'number'
+              ? customDuration
+              : Math.min(2200, Math.max(950, Math.abs(diff) * 0.55));
+
+          var startTime = performance.now();
+          function step(now) {
+            var elapsed = now - startTime;
+            var progress = Math.min(1, elapsed / duration);
+            var eased = easeInOutCubic(progress);
+            var nextY = startY + diff * eased;
+            window.scrollTo({ top: nextY, behavior: 'instant' });
+            currentY = nextY;
+            targetY = nextY;
+            if (progress < 1) {
+              anchorRafId = requestAnimationFrame(step);
+            } else {
+              anchorRafId = 0;
+            }
+          }
+          anchorRafId = requestAnimationFrame(step);
+        }
+
+        // Gentle damped wheel scrolling (prevents sudden jumps to the bottom)
+        function tickWheelLerp() {
+          var diff = targetY - currentY;
+          if (Math.abs(diff) < 0.5) {
+            window.scrollTo({ top: targetY, behavior: 'instant' });
+            currentY = targetY;
+            wheelRafId = 0;
+            return;
+          }
+          currentY += diff * 0.085;
+          window.scrollTo({ top: currentY, behavior: 'instant' });
+          wheelRafId = requestAnimationFrame(tickWheelLerp);
+        }
+
+        window.addEventListener(
+          'wheel',
+          function (event) {
+            if (event.ctrlKey || event.metaKey) return;
+
+            var el = event.target instanceof Element ? event.target : null;
+            if (el && (el.closest('[data-design-track]') || el.closest('#project-lightbox'))) {
+              return;
+            }
+
+            if (anchorRafId) {
+              cancelAnimationFrame(anchorRafId);
+              anchorRafId = 0;
+            }
+
+            event.preventDefault();
+
+            if (!wheelRafId) {
+              currentY = window.scrollY || window.pageYOffset || 0;
+              targetY = currentY;
+            }
+
+            var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            var clampedDelta = Math.max(-85, Math.min(85, event.deltaY * 0.55));
+            targetY = Math.max(0, Math.min(maxScroll, targetY + clampedDelta));
+
+            if (!wheelRafId) {
+              wheelRafId = requestAnimationFrame(tickWheelLerp);
+            }
+          },
+          { passive: false }
+        );
+
+        window.addEventListener(
+          'scroll',
+          function () {
+            if (!wheelRafId && !anchorRafId) {
+              currentY = window.scrollY || window.pageYOffset || 0;
+              targetY = currentY;
+            }
+          },
+          { passive: true }
+        );
+
+        document.addEventListener('click', function (event) {
+          var target = event.target;
+          if (!(target instanceof Element)) return;
+          var anchor = target.closest('a[href^="#"]');
+          if (!anchor) return;
+
+          var href = anchor.getAttribute('href');
+          if (!href) return;
+
+          if (href === '#') {
+            event.preventDefault();
+            smoothScrollTo(0);
+            return;
+          }
+
+          var section = document.querySelector(href);
+          if (!section) return;
+
+          event.preventDefault();
+          var headerOffset = 68;
+          var top = section.getBoundingClientRect().top + (window.scrollY || 0) - headerOffset;
+          smoothScrollTo(Math.max(0, top));
+          if (history.pushState) {
+            history.pushState(null, '', href);
+          }
         });
       })();
     </script>

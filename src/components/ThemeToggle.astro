@@ -35,7 +35,7 @@
   <!-- Moon icon (shown in light mode to switch to dark) -->
   <svg
     data-icon="moon"
-    class="hidden h-4 w-4"
+    class="h-4 w-4"
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
     fill="none"
@@ -50,9 +50,14 @@
 </button>
 
 <style>
+  [data-theme-toggle] [data-icon='moon'] {
+    display: none;
+  }
+
   :global(html[data-theme='light']) [data-theme-toggle] [data-icon='sun'] {
     display: none;
   }
+
   :global(html[data-theme='light']) [data-theme-toggle] [data-icon='moon'] {
     display: block;
   }
@@ -60,6 +65,9 @@
 
 <script is:inline>
   (function () {
+    if (window.__themeToggleInitialized) return;
+    window.__themeToggleInitialized = true;
+
     function syncButtons(theme) {
       var buttons = document.querySelectorAll('[data-theme-toggle]');
       buttons.forEach(function (btn) {

@@ -3,10 +3,13 @@ import type { ProjectItem } from '../data/projects';
 
 interface Props {
   project: ProjectItem;
+  index: number;
 }
 
-const { project } = Astro.props;
+const { project, index } = Astro.props;
 const hasImage = Boolean(project.previewImage?.src && project.previewImage.src.trim().length > 0);
+const isReversed = index % 2 === 1;
+const numberLabel = String(index + 1).padStart(2, '0');
 
 const accentMap: Record<ProjectItem['accentColor'], string> = {
   yellow: 'var(--accent-yellow)',
@@ -16,76 +19,129 @@ const accentMap: Record<ProjectItem['accentColor'], string> = {
   purple: 'var(--accent-purple)',
 };
 
+const tintBgMap: Record<ProjectItem['accentColor'], string> = {
+  yellow: 'rgba(246, 212, 90, 0.14)',
+  blue: 'rgba(141, 187, 255, 0.16)',
+  mint: 'rgba(115, 226, 181, 0.14)',
+  coral: 'rgba(255, 146, 125, 0.14)',
+  purple: 'rgba(184, 162, 255, 0.14)',
+};
+
 const accentVar = accentMap[project.accentColor];
+const tintBg = tintBgMap[project.accentColor];
 const hostname = new URL(project.liveUrl).hostname;
 ---
 
-<article class="editorial-card flex h-full flex-col overflow-hidden p-5 sm:p-6">
-  <!-- Top Visual Preview -->
-  <a
-    href={project.liveUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={`Buka website ${project.title} di tab baru`}
-    class="group block overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)]"
-  >
-    {
-      hasImage && project.previewImage ? (
-        <img
-          src={project.previewImage.src}
-          alt={project.previewImage.alt}
-          width="1200"
-          height="750"
-          loading="lazy"
-          class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-        />
-      ) : (
-        <div class="placeholder-grid relative flex aspect-[16/10] w-full flex-col justify-between p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5" aria-hidden="true">
-              <span class="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
-              <span class="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
-              <span class="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
-            </div>
-            <span class="truncate rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
-              {hostname}
-            </span>
+<article class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+  <!-- Framed Browser Showcase Column -->
+  <div class:list={['lg:col-span-6', isReversed && 'lg:order-2']}>
+    <div
+      class="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6"
+      style={`background-image: radial-gradient(circle at 22% 18%, ${tintBg}, transparent 68%);`}
+    >
+      <!-- Browser Window Frame -->
+      <div class="group overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-main)] shadow-lg">
+        <!-- Traffic Light Chrome Bar -->
+        <div class="flex items-center gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5">
+          <div class="flex items-center gap-1.5" aria-hidden="true">
+            <span class="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
+            <span class="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
+            <span class="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
           </div>
-
-          <div class="my-auto py-3">
-            <div
-              aria-hidden="true"
-              class="mb-3 h-2 w-12 rounded-full"
-              style={`background-color: ${accentVar};`}
-            />
-            <p class="text-xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-              {project.title}
-            </p>
-            <p class="mt-1 text-xs font-medium text-[var(--text-muted)]">{project.eyebrow}</p>
-          </div>
-
-          <div class="flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--text-muted)]">
-            <span>{project.status === 'WIP' ? 'Pratinjau pengembangan' : 'Website aktif'}</span>
-            <span class="font-semibold text-[var(--text-primary)] transition-transform group-hover:translate-x-0.5">
-              Kunjungi &rarr;
-            </span>
-          </div>
+          <span class="truncate text-xs font-medium text-[var(--text-muted)]">
+            {hostname}
+          </span>
         </div>
-      )
-    }
-  </a>
 
-  <!-- Card Body -->
-  <div class="mt-6 flex flex-1 flex-col">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <span class="font-editorial-serif text-lg italic text-[var(--text-muted)]">
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Buka website ${project.title} di tab baru`}
+          class="block overflow-hidden"
+        >
+          {
+            hasImage && project.previewImage ? (
+              <img
+                src={project.previewImage.src}
+                alt={project.previewImage.alt}
+                width="1200"
+                height="750"
+                loading="lazy"
+                class="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+              />
+            ) : (
+              <div class="placeholder-grid flex aspect-[16/10] w-full flex-col items-center justify-center p-6 text-center">
+                <span
+                  class="mb-2 h-2 w-10 rounded-full"
+                  style={`background-color: ${accentVar};`}
+                  aria-hidden="true"
+                />
+                <p class="text-xl font-extrabold text-[var(--text-primary)]">{project.title}</p>
+                <p class="mt-1 text-xs text-[var(--text-muted)]">{project.eyebrow}</p>
+              </div>
+            )
+          }
+        </a>
+      </div>
+
+      <!-- Bottom Caption & Fullscreen Preview Button -->
+      <div class="mt-4 flex items-center justify-between gap-3">
+        <p class="font-editorial-serif text-sm italic text-[var(--text-muted)]">
+          {project.status === 'WIP' ? 'Pratinjau pengembangan' : 'Tampilan website aktif'}
+        </p>
+
+        {
+          hasImage && project.previewImage && (
+            <button
+              type="button"
+              data-lightbox-src={project.previewImage.src}
+              data-lightbox-alt={project.previewImage.alt}
+              data-lightbox-title={project.title}
+              class="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-main)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)]"
+            >
+              <svg
+                class="h-3.5 w-3.5"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" x2="14" y1="3" y2="10" />
+                <line x1="3" x2="10" y1="21" y2="14" />
+              </svg>
+              <span>Lihat layar penuh</span>
+            </button>
+          )
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Details Column -->
+  <div class:list={['flex flex-col justify-center lg:col-span-6', isReversed && 'lg:order-1']}>
+    <div class="flex flex-wrap items-center gap-2.5">
+      <span
+        class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-extrabold text-[var(--accent-ink)]"
+        style={`background-color: ${accentVar};`}
+      >
+        {numberLabel}
+      </span>
+
+      <span class="text-xs font-medium text-[var(--text-muted)]">
         {project.eyebrow}
       </span>
 
       {
         project.status === 'WIP' && (
           <span
-            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-main)] px-2.5 py-0.5 text-xs font-bold tracking-wide text-[var(--accent-yellow)]"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-xs font-bold tracking-wide text-[var(--accent-yellow)]"
             title="Work in Progress — masih dalam tahap pengerjaan"
           >
             <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent-yellow)]" aria-hidden="true" />
@@ -95,11 +151,11 @@ const hostname = new URL(project.liveUrl).hostname;
       }
     </div>
 
-    <h3 class="mt-2 text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
+    <h3 class="mt-3 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
       {project.title}
     </h3>
 
-    <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+    <p class="mt-3.5 max-w-xl text-base leading-relaxed text-[var(--text-muted)]">
       {project.summary}
     </p>
 
@@ -113,24 +169,29 @@ const hostname = new URL(project.liveUrl).hostname;
 
     {
       project.technologies.length > 0 && (
-        <ul class="mt-5 flex flex-wrap gap-2" aria-label={`Teknologi pada ${project.title}`}>
+        <ul class="mt-5 space-y-1.5 text-sm text-[var(--text-muted)]" aria-label={`Teknologi pada ${project.title}`}>
           {project.technologies.map((tech) => (
-            <li class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-main)] px-3 py-1 text-xs font-medium text-[var(--text-primary)]">
-              {tech}
+            <li class="flex items-center gap-2.5">
+              <span
+                class="h-1.5 w-1.5 shrink-0 rounded-full"
+                style={`background-color: ${accentVar};`}
+                aria-hidden="true"
+              />
+              <span>{tech}</span>
             </li>
           ))}
         </ul>
       )
     }
 
-    <div class="mt-auto pt-6">
+    <div class="mt-7 flex flex-wrap items-center gap-4">
       <a
         href={project.liveUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-main)] px-5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] sm:w-auto"
+        class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--text-primary)] px-6 text-sm font-bold text-[var(--bg-main)] transition-transform hover:-translate-y-0.5"
       >
-        <span>{project.status === 'WIP' ? 'Lihat pratinjau' : 'Kunjungi situs'}</span>
+        <span>{project.status === 'WIP' ? 'Lihat pratinjau' : `Kunjungi ${project.title}`}</span>
         <svg
           class="h-4 w-4"
           xmlns="http://www.w3.org/2000/svg"

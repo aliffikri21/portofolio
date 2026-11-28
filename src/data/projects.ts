@@ -26,7 +26,7 @@ export const projects: ProjectItem[] = [
     technologies: ['Next.js', 'Supabase Storage', 'PostgreSQL'],
     liveUrl: 'https://ruangtemu.online',
     previewImage: {
-      src: '',
+      src: '/images/projects/ruangtemu.webp',
       alt: 'Tampilan website RUANGTEMU PHOTOBOOTH',
     },
     accentColor: 'yellow',
@@ -41,7 +41,7 @@ export const projects: ProjectItem[] = [
     technologies: [],
     liveUrl: 'https://teradesk.haykalalif21.workers.dev/',
     previewImage: {
-      src: '',
+      src: '/images/projects/himpunan-trm.webp',
       alt: 'Pratinjau website Himpunan Teknologi Rekayasa Multimedia',
     },
     accentColor: 'mint',

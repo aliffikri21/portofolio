@@ -88,7 +88,7 @@ export const profile: ProfileData = {
     institution: 'Politeknik Dewantara',
   },
   avatar: {
-    src: '',
+    src: '/images/alip-profile.webp',
     alt: 'Foto profil Alif Fikri',
   },
   hero: {
@@ -204,16 +204,17 @@ export const profile: ProfileData = {
     heading: 'Mari berdiskusi atau berkolaborasi.',
     description:
       'Terbuka untuk diskusi proyek web, kolaborasi desain antarmuka, maupun pengembangan produk digital.',
-    email: '',
+    email: 'haykalalif21@gmail.com',
     socials: [
+      { label: 'WhatsApp', href: 'https://wa.me/6285243306388', platform: 'other' },
+      { label: 'Instagram', href: 'https://www.instagram.com/aliffikriii_/', platform: 'instagram' },
+      { label: 'Behance', href: 'https://www.behance.net/aliffikri5', platform: 'other' },
       { label: 'GitHub', href: '', platform: 'github' },
-      { label: 'LinkedIn', href: '', platform: 'linkedin' },
-      { label: 'Instagram', href: '', platform: 'instagram' },
-      { label: 'Tautan Lainnya', href: '', platform: 'other' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alif-fikri-a13220319/', platform: 'linkedin' },
     ],
   },
   seo: {
-    title: 'Alif Fikri — Multimedia / Web Developer',
+    title: 'Portofolio - Alif Fikri',
     description:
       'Portfolio pribadi Alif Fikri, Multimedia & Web Developer (D4 Teknologi Rekayasa Multimedia, Politeknik Dewantara). Menampilkan karya pilihan di bidang web dan multimedia.',
     canonicalUrl: '',
