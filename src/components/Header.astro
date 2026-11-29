@@ -80,12 +80,22 @@ const hasAvatar = profile.avatar.src.trim().length > 0;
   aria-label="Navigasi dock seluler"
   class="fixed bottom-4 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-sm -translate-x-1/2 sm:hidden"
 >
-  <div class="flex items-center justify-between gap-1 rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/92 px-3 py-2.5 shadow-2xl backdrop-blur-xl">
+  <div
+    data-dock-bar
+    class="relative flex items-center justify-between gap-1 rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/92 px-3 py-2.5 shadow-2xl backdrop-blur-xl"
+  >
+    <!-- Single sliding yellow indicator dot -->
+    <span
+      id="dock-active-dot"
+      aria-hidden="true"
+      class="pointer-events-none absolute bottom-1.5 left-0 h-1.5 w-1.5 rounded-full bg-[var(--accent-yellow)] opacity-0 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+    />
+
     <a
       href="#"
       data-dock-link="top"
       aria-label="Beranda"
-      class="dock-item group relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-1 text-[var(--text-primary)] transition-transform duration-200 active:scale-90"
+      class="dock-item group relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-1.5 pt-1 pb-2 text-[var(--text-primary)] transition-transform duration-200 active:scale-90"
     >
       <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--bg-main)] text-[var(--accent-yellow)]">
         <svg
@@ -104,18 +114,13 @@ const hasAvatar = profile.avatar.src.trim().length > 0;
         </svg>
       </span>
       <span class="text-[11px] font-semibold leading-none text-[var(--text-muted)]">Home</span>
-      <span
-        data-dock-dot
-        class="h-1.5 w-1.5 rounded-full bg-[var(--accent-yellow)] transition-opacity duration-200"
-        aria-hidden="true"
-      />
     </a>
 
     <a
       href="#karya"
       data-dock-link="karya"
       aria-label="Karya"
-      class="dock-item group relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-1 text-[var(--text-primary)] transition-transform duration-200 active:scale-90"
+      class="dock-item group relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-1.5 pt-1 pb-2 text-[var(--text-primary)] transition-transform duration-200 active:scale-90"
     >
       <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--bg-main)] text-[var(--accent-mint)]">
         <svg
@@ -136,18 +141,13 @@ const hasAvatar = profile.avatar.src.trim().length > 0;
         </svg>
       </span>
       <span class="text-[11px] font-semibold leading-none text-[var(--text-muted)]">Karya</span>
-      <span
-        data-dock-dot
-        class="h-1.5 w-1.5 rounded-full bg-[var(--accent-yellow)] opacity-0 transition-opacity duration-200"
-        aria-hidden="true"
-      />
     </a>
 
     <a
       href="#tentang"
       data-dock-link="tentang"
       aria-label="Tentang"
-      class="dock-item group relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-1 text-[var(--text-primary)] transition-transform duration-200 active:scale-90"
+      class="dock-item group relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-1.5 pt-1 pb-2 text-[var(--text-primary)] transition-transform duration-200 active:scale-90"
     >
       <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--bg-main)] text-[var(--accent-blue)]">
         <svg
@@ -166,18 +166,13 @@ const hasAvatar = profile.avatar.src.trim().length > 0;
         </svg>
       </span>
       <span class="text-[11px] font-semibold leading-none text-[var(--text-muted)]">Tentang</span>
-      <span
-        data-dock-dot
-        class="h-1.5 w-1.5 rounded-full bg-[var(--accent-yellow)] opacity-0 transition-opacity duration-200"
-        aria-hidden="true"
-      />
     </a>
 
     <a
       href="#kontak"
       data-dock-link="kontak"
       aria-label="Kontak"
-      class="dock-item group relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-1 text-[var(--text-primary)] transition-transform duration-200 active:scale-90"
+      class="dock-item group relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-1.5 pt-1 pb-2 text-[var(--text-primary)] transition-transform duration-200 active:scale-90"
     >
       <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--bg-main)] text-[var(--accent-coral)]">
         <svg
@@ -196,11 +191,6 @@ const hasAvatar = profile.avatar.src.trim().length > 0;
         </svg>
       </span>
       <span class="text-[11px] font-semibold leading-none text-[var(--text-muted)]">Kontak</span>
-      <span
-        data-dock-dot
-        class="h-1.5 w-1.5 rounded-full bg-[var(--accent-yellow)] opacity-0 transition-opacity duration-200"
-        aria-hidden="true"
-      />
     </a>
 
     <span class="mx-1 h-9 w-px bg-[var(--border-subtle)]" aria-hidden="true"></span>
@@ -238,50 +228,98 @@ const hasAvatar = profile.avatar.src.trim().length > 0;
       updateScrollProgress();
     }
 
-    // Active section indicator on mobile dock
-    var dockLinks = document.querySelectorAll('[data-dock-link]');
-    if (!dockLinks.length) return;
+    // Sliding yellow indicator dot on mobile dock
+    function initDockIndicator() {
+      var dockBar = document.querySelector('[data-dock-bar]');
+      var activeDot = document.getElementById('dock-active-dot');
+      var dockLinks = document.querySelectorAll('[data-dock-link]');
+      if (!dockBar || !activeDot || !dockLinks.length) return;
 
-    function setActiveDock(id) {
-      dockLinks.forEach(function (link) {
-        var dot = link.querySelector('[data-dock-dot]');
-        if (!dot) return;
-        var isMatch = link.getAttribute('data-dock-link') === id;
-        dot.classList.toggle('opacity-0', !isMatch);
-      });
-    }
+      var currentSectionId = 'top';
 
-    var sections = ['karya', 'tentang', 'kontak']
-      .map(function (id) {
-        return document.getElementById(id);
-      })
-      .filter(Boolean);
+      function moveDockDot(id) {
+        currentSectionId = id;
+        var targetLink = document.querySelector('[data-dock-link="' + id + '"]');
+        if (!targetLink) return;
+        var barRect = dockBar.getBoundingClientRect();
+        var linkRect = targetLink.getBoundingClientRect();
+        if (barRect.width === 0 || linkRect.width === 0) return;
 
-    if ('IntersectionObserver' in window && sections.length) {
-      var sectionObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              setActiveDock(entry.target.id);
-            }
-          });
-        },
-        { threshold: 0.25 }
-      );
+        var centerOffset =
+          linkRect.left - barRect.left + linkRect.width / 2 - activeDot.offsetWidth / 2;
+        activeDot.style.transform = 'translateX(' + centerOffset + 'px)';
+        activeDot.style.opacity = '1';
+      }
 
-      sections.forEach(function (sec) {
-        sectionObserver.observe(sec);
-      });
+      var sections = ['karya', 'tentang', 'kontak']
+        .map(function (id) {
+          return document.getElementById(id);
+        })
+        .filter(Boolean);
 
+      function detectActiveSection() {
+        var scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        var docHeight = document.documentElement.scrollHeight;
+        var winHeight = window.innerHeight;
+
+        if (scrollY < 80) {
+          if (currentSectionId !== 'top' || activeDot.style.opacity !== '1') {
+            moveDockDot('top');
+          }
+          return;
+        }
+
+        // If near the very bottom, highlight Kontak
+        if (docHeight > winHeight && scrollY + winHeight >= docHeight - 80) {
+          moveDockDot('kontak');
+          return;
+        }
+
+        var triggerLine = scrollY + winHeight * 0.35;
+        var activeId = 'top';
+
+        sections.forEach(function (sec) {
+          if (sec.offsetTop <= triggerLine) {
+            activeId = sec.id;
+          }
+        });
+
+        if (activeId !== currentSectionId || activeDot.style.opacity !== '1') {
+          moveDockDot(activeId);
+        }
+      }
+
+      var dockTicking = false;
       window.addEventListener(
         'scroll',
         function () {
-          if ((window.scrollY || 0) < 160) {
-            setActiveDock('top');
+          if (!dockTicking) {
+            window.requestAnimationFrame(function () {
+              detectActiveSection();
+              dockTicking = false;
+            });
+            dockTicking = true;
           }
         },
         { passive: true }
       );
+
+      window.addEventListener(
+        'resize',
+        function () {
+          moveDockDot(currentSectionId);
+        },
+        { passive: true }
+      );
+
+      window.addEventListener('load', detectActiveSection);
+      detectActiveSection();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initDockIndicator);
+    } else {
+      initDockIndicator();
     }
   })();
 </script>

@@ -131,8 +131,8 @@ export const profile: ProfileData = {
     ],
   },
   experience: {
-    eyebrow: 'Pengalaman Kerja',
-    heading: 'Perjalanan kerja, magang, dan proyek lapangan.',
+    eyebrow: 'Pengalaman Kerja & Organisasi',
+    heading: 'Perjalanan kerja, magang, dan organisasi.',
     items: [
       {
         role: 'Branch Asset & General Services',
@@ -148,18 +148,6 @@ export const profile: ProfileData = {
         ],
       },
       {
-        role: 'Photobooth Technical Development Consultant',
-        organization: 'Babysnap.id',
-        employmentType: 'Freelance',
-        location: 'Palopo',
-        period: 'Sept 2025 – Sekarang',
-        accentColor: 'yellow',
-        highlights: [
-          'Menginisiasi proses pembuatan unit box photobooth mulai dari desain, pemilihan material, hingga supervisi.',
-          'Menentukan, memilih, dan mengintegrasikan komponen hardware (kamera, sistem pencahayaan, printer foto, touchscreen, dan unit PC) agar bekerja optimal dan stabil.',
-        ],
-      },
-      {
         role: 'Crew Photobooth',
         organization: 'RUANGTEMU Photobooth',
         employmentType: 'Freelance',
@@ -170,6 +158,19 @@ export const profile: ProfileData = {
           'Menyiapkan, mengatur, dan mengoperasikan perangkat photobooth (kamera, pencahayaan, printer, dan properti) selama acara pernikahan, ulang tahun, seminar, dan acara perusahaan.',
           'Berinteraksi dengan tamu untuk memberikan arahan pose dan pengalaman sesi foto yang menyenangkan.',
           'Memantau kualitas hasil foto serta cetakan dan melakukan troubleshooting teknis di lapangan bila diperlukan.',
+        ],
+      },
+      {
+        role: 'Ketua Umum',
+        organization: 'Himpunan Mahasiswa Multimedia - Politeknik Dewantara',
+        employmentType: 'Organisasi',
+        location: 'Palopo',
+        period: '2023 – 2024',
+        accentColor: 'yellow',
+        highlights: [
+          'Berhasil melaksanakan kegiatan rekrutmen pengurus outdoor yang sebelumnya sulit dilaksanakan di ranah kampus.',
+          'Memimpin tim yang berhasil mengelola 5+ acara tahunan dalam 1 tahun kepengurusan.',
+          'Menjadi penengah dalam suatu masalah anggota per anggota dalam satu himpunan.',
         ],
       },
       {
@@ -218,6 +219,6 @@ export const profile: ProfileData = {
     description:
       'Portfolio pribadi Alif Fikri, Multimedia & Web Developer (D4 Teknologi Rekayasa Multimedia, Politeknik Dewantara). Menampilkan karya pilihan di bidang web dan multimedia.',
     canonicalUrl: '',
-    ogImage: '/favicon.svg',
+    ogImage: '/favicon.png',
   },
 };

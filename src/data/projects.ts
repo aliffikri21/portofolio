@@ -38,12 +38,27 @@ export const projects: ProjectItem[] = [
     summary:
       'Pengembangan platform web untuk Himpunan Teknologi Rekayasa Multimedia yang saat ini masih berada dalam tahap pengerjaan aktif.',
     status: 'WIP',
-    technologies: [],
+    technologies: ['React', 'Firebase'],
     liveUrl: 'https://teradesk.haykalalif21.workers.dev/',
     previewImage: {
       src: '/images/projects/himpunan-trm.webp',
       alt: 'Pratinjau website Himpunan Teknologi Rekayasa Multimedia',
     },
     accentColor: 'mint',
+  },
+  {
+    id: 'undangan-digital',
+    title: 'Undangan Digital',
+    eyebrow: 'Web Invitation',
+    summary:
+      'Website undangan pernikahan digital yang dirancang responsif untuk menampilkan informasi acara, detail lokasi, serta pengalaman berbagi undangan secara praktis melalui tautan web.',
+    status: 'Live',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    liveUrl: 'https://aliffikri21.github.io/undangan-digital-adedea',
+    previewImage: {
+      src: '/images/projects/undangan-digital.webp',
+      alt: 'Tampilan website Undangan Digital',
+    },
+    accentColor: 'coral',
   },
 ];

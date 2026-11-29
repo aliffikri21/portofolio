@@ -30,7 +30,7 @@ const headlineTokens: HeadlineToken[] = [
 <section class="mx-auto max-w-7xl px-5 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-20 lg:px-12 xl:px-16">
   <!-- Editorial Centered Masthead -->
   <div class="mx-auto max-w-3xl text-center">
-    <div class="load-el mb-4 flex flex-wrap items-center justify-center gap-2.5" style="--el-delay: 20ms;">
+    <div class="load-el mb-4 flex flex-wrap items-center justify-center gap-2.5" style="--el-delay: 40ms;">
       <span class="font-editorial-serif text-xl italic text-[var(--text-muted)] sm:text-2xl">
         {profile.hero.greeting}
       </span>
@@ -57,7 +57,7 @@ const headlineTokens: HeadlineToken[] = [
       <span
         aria-hidden="true"
         class="load-el pointer-events-none hidden items-center gap-1.5 xl:absolute xl:top-20 xl:-left-44 xl:inline-flex"
-        style="--el-delay: 880ms;"
+        style="--el-delay: 1120ms;"
       >
         <span class="inline-flex -rotate-6 items-center gap-1.5">
           <span class="font-editorial-serif text-base italic text-[var(--text-muted)]">
@@ -90,7 +90,7 @@ const headlineTokens: HeadlineToken[] = [
       <span
         aria-hidden="true"
         class="load-el pointer-events-none hidden items-center gap-1.5 xl:absolute xl:bottom-3 xl:-right-4 xl:inline-flex"
-        style="--el-delay: 1020ms;"
+        style="--el-delay: 1280ms;"
       >
         <span class="inline-flex rotate-6 items-center gap-1.5">
           <svg
@@ -119,7 +119,7 @@ const headlineTokens: HeadlineToken[] = [
         </span>
       </span>
 
-      <h1 class="text-4xl leading-[1.18] font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl md:text-6xl">
+      <h1 class="text-[27px] leading-[1.22] font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl sm:leading-[1.18] md:text-6xl">
         {
           headlineTokens.map((token, index) => {
             const isLast = index === headlineTokens.length - 1;
@@ -137,11 +137,11 @@ const headlineTokens: HeadlineToken[] = [
                       <span class="inline-grid place-items-center">
                         <span
                           aria-hidden="true"
-                          class="invisible col-start-1 row-start-1 pointer-events-none select-none"
+                          class="invisible col-start-1 row-start-1 whitespace-nowrap pointer-events-none select-none"
                         >
                           pengalaman digital
                         </span>
-                        <span data-cycle-text class="col-start-1 row-start-1">
+                        <span data-cycle-text class="col-start-1 row-start-1 whitespace-nowrap">
                           {token.text}
                         </span>
                       </span>
@@ -164,11 +164,11 @@ const headlineTokens: HeadlineToken[] = [
                     <span class="inline-grid place-items-center">
                       <span
                         aria-hidden="true"
-                        class="invisible col-start-1 row-start-1 pointer-events-none select-none"
+                        class="invisible col-start-1 row-start-1 whitespace-nowrap pointer-events-none select-none"
                       >
                         teknologi web
                       </span>
-                      <span data-cycle-text-secondary class="col-start-1 row-start-1">
+                      <span data-cycle-text-secondary class="col-start-1 row-start-1 whitespace-nowrap">
                         {token.text}
                       </span>
                     </span>
@@ -192,7 +192,7 @@ const headlineTokens: HeadlineToken[] = [
       <div
         aria-hidden="true"
         class="load-el mt-3 flex items-center justify-center gap-1.5 xl:hidden"
-        style="--el-delay: 880ms;"
+        style="--el-delay: 1120ms;"
       >
         <span class="inline-flex -rotate-2 items-center gap-1.5">
           <svg
@@ -224,7 +224,7 @@ const headlineTokens: HeadlineToken[] = [
 
     <p
       class="load-el mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg"
-      style="--el-delay: 820ms;"
+      style="--el-delay: 1080ms;"
     >
       {profile.hero.supportingCopy}
     </p>
@@ -233,7 +233,7 @@ const headlineTokens: HeadlineToken[] = [
       <a
         href="#karya"
         class="load-el inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--text-primary)] px-6 text-sm font-bold text-[var(--bg-main)] transition-transform hover:-translate-y-0.5"
-        style="--el-delay: 980ms;"
+        style="--el-delay: 1260ms;"
       >
         <span>{profile.hero.primaryCta}</span>
         <svg
@@ -255,7 +255,7 @@ const headlineTokens: HeadlineToken[] = [
       <a
         href="#kontak"
         class="load-el inline-flex min-h-12 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)]"
-        style="--el-delay: 1120ms;"
+        style="--el-delay: 1420ms;"
       >
         <span>{profile.hero.secondaryCta}</span>
       </a>
@@ -302,7 +302,7 @@ const headlineTokens: HeadlineToken[] = [
   <!-- Responsive Bento Arc (1-col mobile, 2x2 tablet, gentle curved arc on desktop) -->
   <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-12 lg:gap-5">
     <!-- Tile 1: High-Contrast Identity Card -->
-    <div class="load-el lg:col-span-4" style="--el-delay: 1260ms;">
+    <div class="load-el lg:col-span-4" style="--el-delay: 1580ms;">
       <div
         class="bento-tile flex h-full flex-col justify-between border border-[var(--border-strong)] bg-[var(--text-primary)] p-5 text-[var(--bg-main)] hover:scale-[1.03] hover:-rotate-1 sm:p-6 lg:-rotate-2 lg:translate-y-3 lg:hover:-rotate-3"
       >
@@ -331,7 +331,7 @@ const headlineTokens: HeadlineToken[] = [
             <span
               aria-hidden="true"
               class="load-el inline-flex items-center gap-1"
-              style="--el-delay: 1480ms;"
+              style="--el-delay: 1840ms;"
             >
               <span class="inline-flex -rotate-3 items-center gap-1">
                 <svg
@@ -371,7 +371,7 @@ const headlineTokens: HeadlineToken[] = [
     </div>
 
     <!-- Tile 2: Vibrant Yellow Education Card -->
-    <div class="load-el lg:col-span-3" style="--el-delay: 1400ms;">
+    <div class="load-el lg:col-span-3" style="--el-delay: 1740ms;">
       <div
         class="bento-tile flex h-full flex-col justify-between bg-[var(--accent-yellow)] p-5 text-[var(--accent-ink)] hover:scale-[1.03] hover:rotate-1 sm:p-6 lg:-rotate-1 lg:-translate-y-2 lg:hover:-rotate-2"
       >
@@ -386,7 +386,7 @@ const headlineTokens: HeadlineToken[] = [
     </div>
 
     <!-- Tile 3: Crisp Surface Focus Card with Colorful Pills -->
-    <div class="load-el lg:col-span-3" style="--el-delay: 1540ms;">
+    <div class="load-el lg:col-span-3" style="--el-delay: 1900ms;">
       <div
         class="bento-tile flex h-full flex-col justify-between border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 hover:scale-[1.03] hover:-rotate-1 sm:p-6 lg:rotate-1 lg:-translate-y-2 lg:hover:rotate-2"
       >
@@ -414,7 +414,7 @@ const headlineTokens: HeadlineToken[] = [
     </div>
 
     <!-- Tile 4: Vibrant Mint & Coral Visual Accent Tile (non-clickable, hover only) -->
-    <div class="load-el lg:col-span-2" style="--el-delay: 1680ms;">
+    <div class="load-el lg:col-span-2" style="--el-delay: 2060ms;">
       <div
         class="bento-tile flex h-full flex-col justify-between bg-[var(--accent-mint)] p-5 text-[var(--accent-ink)] hover:scale-[1.03] hover:rotate-1 sm:p-6 lg:rotate-2 lg:translate-y-3 lg:hover:rotate-3"
       >
