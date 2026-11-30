@@ -334,7 +334,7 @@ const skillGroupAccents = [
           var span = document.createElement('span');
           span.className = 'bio-word';
           span.textContent = word;
-          span.style.transitionDelay = Math.min(wordIndex * 14, 520) + 'ms';
+          span.style.transitionDelay = wordIndex * 16 + 'ms';
           p.appendChild(span);
           if (idx < words.length - 1) {
             p.appendChild(document.createTextNode(' '));
@@ -345,6 +345,7 @@ const skillGroupAccents = [
 
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
+          if (toggleBtn.getAttribute('aria-expanded') !== 'true') return;
           var spans = extraEl.querySelectorAll('.bio-word');
           spans.forEach(function (span) {
             span.classList.add('is-revealed');
@@ -359,6 +360,9 @@ const skillGroupAccents = [
         collapseTimer = null;
       }
 
+      var startHeight = extraEl.getBoundingClientRect().height;
+      var startOpacity = window.getComputedStyle(extraEl).opacity;
+
       animateWords();
       extraEl.classList.add('is-open');
 
@@ -368,11 +372,12 @@ const skillGroupAccents = [
         return;
       }
 
-      extraEl.style.height = '0px';
-      extraEl.style.opacity = '0';
+      extraEl.style.height = 'auto';
+      var targetHeight = extraEl.scrollHeight;
+      extraEl.style.height = startHeight + 'px';
+      extraEl.style.opacity = startOpacity;
       void extraEl.offsetHeight;
 
-      var targetHeight = extraEl.scrollHeight;
       requestAnimationFrame(function () {
         extraEl.style.height = targetHeight + 'px';
         extraEl.style.opacity = '1';
@@ -398,14 +403,15 @@ const skillGroupAccents = [
         return;
       }
 
-      var currentHeight = extraEl.scrollHeight;
+      var currentHeight = extraEl.getBoundingClientRect().height;
+      var currentOpacity = window.getComputedStyle(extraEl).opacity;
       extraEl.style.height = currentHeight + 'px';
-      extraEl.style.opacity = '1';
+      extraEl.style.opacity = currentOpacity;
       void extraEl.offsetHeight;
 
       var spans = extraEl.querySelectorAll('.bio-word');
-      spans.forEach(function (span, idx) {
-        span.style.transitionDelay = Math.min(idx * 4, 140) + 'ms';
+      spans.forEach(function (span) {
+        span.style.transitionDelay = '0ms';
         span.classList.remove('is-revealed');
       });
 
