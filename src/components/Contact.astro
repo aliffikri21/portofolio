@@ -72,12 +72,15 @@ const hasAnyChannel = hasEmail || activeSocials.length > 0;
                       : 'grid-cols-2',
                 ]}
               >
-                {activeSocials.map((social) => (
+                {activeSocials.map((social, index) => (
                   <a
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-main)] px-5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)]"
+                    class:list={[
+                      'inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-main)] px-5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)]',
+                      activeSocials.length === 5 && index === 4 && 'col-span-2',
+                    ]}
                   >
                     <span>{social.label}</span>
                     <svg

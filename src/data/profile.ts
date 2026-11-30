@@ -210,7 +210,7 @@ export const profile: ProfileData = {
       { label: 'WhatsApp', href: 'https://wa.me/6285243306388', platform: 'other' },
       { label: 'Instagram', href: 'https://www.instagram.com/aliffikriii_/', platform: 'instagram' },
       { label: 'Behance', href: 'https://www.behance.net/aliffikri5', platform: 'other' },
-      { label: 'GitHub', href: '', platform: 'github' },
+      { label: 'GitHub', href: 'https://github.com/aliffikri21', platform: 'github' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alif-fikri-a13220319/', platform: 'linkedin' },
     ],
   },
@@ -218,7 +218,7 @@ export const profile: ProfileData = {
     title: 'Portofolio - Alif Fikri',
     description:
       'Portfolio pribadi Alif Fikri, Multimedia & Web Developer (D4 Teknologi Rekayasa Multimedia, Politeknik Dewantara). Menampilkan karya pilihan di bidang web dan multimedia.',
-    canonicalUrl: '',
-    ogImage: '/favicon.png',
+    canonicalUrl: 'https://porto-alip.pages.dev',
+    ogImage: '/og-image.png',
   },
 };
