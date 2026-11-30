@@ -5,6 +5,10 @@ const email = profile.contact.email.trim();
 const hasEmail = email.length > 0;
 const activeSocials = profile.contact.socials.filter((item) => item.href.trim().length > 0);
 const hasAnyChannel = hasEmail || activeSocials.length > 0;
+
+function getSocialKey(label: string) {
+  return label.toLowerCase();
+}
 ---
 
 <section id="kontak" class="editorial-divider mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 xl:px-16">
@@ -32,8 +36,25 @@ const hasAnyChannel = hasEmail || activeSocials.length > 0;
               <div class="flex flex-col gap-3 sm:flex-row">
                 <a
                   href={`mailto:${email}`}
-                  class="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--accent-yellow)] px-5 text-sm font-bold text-[var(--accent-ink)] transition-transform hover:-translate-y-0.5"
+                  class="group relative inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--accent-yellow)] px-5 text-sm font-bold text-[var(--accent-ink)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5"
                 >
+                  <span
+                    aria-hidden="true"
+                    class="pointer-events-none absolute -top-3.5 -right-1.5 inline-flex h-8 w-8 items-center justify-center rounded-xl border-2 border-[var(--bg-surface)] bg-[var(--accent-blue)] text-[var(--accent-ink)] shadow-md opacity-0 translate-y-2 scale-75 rotate-6 transition-[opacity,transform,scale,rotate,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-hover:-rotate-12"
+                  >
+                    <svg
+                      class="h-4 w-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.1"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="m22 2-7 20-4-9-9-4Z" />
+                      <path d="M22 2 11 13" />
+                    </svg>
+                  </span>
                   <svg
                     class="h-4 w-4 shrink-0"
                     xmlns="http://www.w3.org/2000/svg"
@@ -54,8 +75,25 @@ const hasAnyChannel = hasEmail || activeSocials.length > 0;
                 <button
                   type="button"
                   data-copy-email={email}
-                  class="inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-main)] px-5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)]"
+                  class="group relative inline-flex min-h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-main)] px-5 text-sm font-semibold text-[var(--text-primary)] transition-[background-color,border-color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]"
                 >
+                  <span
+                    aria-hidden="true"
+                    class="pointer-events-none absolute -top-3.5 -right-1.5 inline-flex h-8 w-8 items-center justify-center rounded-xl border-2 border-[var(--bg-surface)] bg-[var(--accent-yellow)] text-[var(--accent-ink)] shadow-md opacity-0 translate-y-2 scale-75 -rotate-6 transition-[opacity,transform,scale,rotate,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-hover:rotate-12"
+                  >
+                    <svg
+                      class="h-4 w-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.1"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                    </svg>
+                  </span>
                   <span data-copy-label>Salin email</span>
                 </button>
               </div>
@@ -72,33 +110,109 @@ const hasAnyChannel = hasEmail || activeSocials.length > 0;
                       : 'grid-cols-2',
                 ]}
               >
-                {activeSocials.map((social, index) => (
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class:list={[
-                      'inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-main)] px-5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-hover)]',
-                      activeSocials.length === 5 && index === 4 && 'col-span-2',
-                    ]}
-                  >
-                    <span>{social.label}</span>
-                    <svg
-                      class="h-4 w-4 shrink-0"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
+                {activeSocials.map((social, index) => {
+                  const key = getSocialKey(social.label);
+                  const badgeBg =
+                    key === 'whatsapp'
+                      ? 'bg-[var(--accent-mint)]'
+                      : key === 'instagram'
+                        ? 'bg-[var(--accent-coral)]'
+                        : key === 'behance'
+                          ? 'bg-[var(--accent-blue)]'
+                          : key === 'github'
+                            ? 'bg-[var(--accent-purple)]'
+                            : 'bg-[var(--accent-yellow)]';
+
+                  return (
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class:list={[
+                        'group relative inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-main)] px-5 text-sm font-semibold text-[var(--text-primary)] transition-[background-color,border-color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]',
+                        activeSocials.length === 5 && index === 4 && 'col-span-2',
+                      ]}
                     >
-                      <path d="M7 7h10v10" />
-                      <path d="M7 17 17 7" />
-                    </svg>
-                  </a>
-                ))}
+                      <!-- Tilted floating platform icon sticker on hover -->
+                      <span
+                        aria-hidden="true"
+                        class:list={[
+                          'pointer-events-none absolute -top-3.5 -right-1.5 inline-flex h-8 w-8 items-center justify-center rounded-xl border-2 border-[var(--bg-surface)] text-[var(--accent-ink)] shadow-md opacity-0 translate-y-2 scale-75 rotate-6 transition-[opacity,transform,scale,rotate,translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-hover:-rotate-12',
+                          badgeBg,
+                        ]}
+                      >
+                        {key === 'whatsapp' && (
+                          <svg
+                            class="h-4 w-4"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.1"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                            <path d="M9.5 9.5c.3 1.4 1.6 3.1 3.2 4.1.6.4 1.2.6 1.7.4l.8-.6c.3-.2.7-.2 1 .1l1 1c.3.3.3.8 0 1.1-.7.7-1.7 1.1-2.8.9-2.4-.4-5.1-2.8-6-5.2-.3-.9-.1-1.9.6-2.5.3-.3.8-.3 1.1 0l.8.9c.2.2.2.6 0 .9l-.5.6" />
+                          </svg>
+                        )}
+                        {key === 'instagram' && (
+                          <svg
+                            class="h-4 w-4"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.1"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                          </svg>
+                        )}
+                        {key === 'behance' && (
+                          <span class="text-[11px] font-black tracking-tighter leading-none">
+                            Bē
+                          </span>
+                        )}
+                        {key === 'github' && (
+                          <svg
+                            class="h-4 w-4"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                          >
+                            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+                          </svg>
+                        )}
+                        {key === 'linkedin' && (
+                          <svg
+                            class="h-4 w-4"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                          >
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                          </svg>
+                        )}
+                      </span>
+
+                      <span>{social.label}</span>
+                      <svg
+                        class="h-4 w-4 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </a>
+                  );
+                })}
               </div>
             )}
           </div>

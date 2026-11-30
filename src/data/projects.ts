@@ -7,6 +7,7 @@ export interface ProjectItem {
   role?: string;
   technologies: string[];
   liveUrl: string;
+  repoUrl?: string;
   previewImage?: {
     /** Isi dengan path screenshot di `/public/images/projects/...` jika sudah tersedia. */
     src: string;
@@ -25,6 +26,7 @@ export const projects: ProjectItem[] = [
     status: 'Live',
     technologies: ['Next.js', 'Supabase Storage', 'PostgreSQL'],
     liveUrl: 'https://ruangtemu.online',
+    repoUrl: 'https://github.com/aliffikri21/ruangtemu-website',
     previewImage: {
       src: '/images/projects/ruangtemu.webp',
       alt: 'Tampilan website RUANGTEMU PHOTOBOOTH',
@@ -40,6 +42,7 @@ export const projects: ProjectItem[] = [
     status: 'WIP',
     technologies: ['React', 'Firebase'],
     liveUrl: 'https://teradesk.haykalalif21.workers.dev/',
+    repoUrl: 'https://github.com/aliffikri21/teradesk-polidewa',
     previewImage: {
       src: '/images/projects/himpunan-trm.webp',
       alt: 'Pratinjau website Himpunan Teknologi Rekayasa Multimedia',
@@ -55,6 +58,7 @@ export const projects: ProjectItem[] = [
     status: 'Live',
     technologies: ['HTML', 'CSS', 'JavaScript'],
     liveUrl: 'https://aliffikri21.github.io/undangan-digital-adedea',
+    repoUrl: 'https://github.com/aliffikri21/undangan-digital-adedea',
     previewImage: {
       src: '/images/projects/undangan-digital.webp',
       alt: 'Tampilan website Undangan Digital',
