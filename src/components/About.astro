@@ -49,14 +49,16 @@ const skillGroupAccents = [
 
         {
           profile.about.paragraphs.length > 1 && (
-            <div id="about-bio-extra" class="bio-extra-panel space-y-4">
-              {
-                profile.about.paragraphs.slice(1).map((paragraph, idx) => (
-                  <p data-i18n={`about.p.${idx + 1}`} class="text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-                    {paragraph}
-                  </p>
-                ))
-              }
+            <div id="about-bio-extra" class="bio-extra-panel">
+              <div class="bio-extra-inner space-y-4">
+                {
+                  profile.about.paragraphs.slice(1).map((paragraph, idx) => (
+                    <p data-i18n={`about.p.${idx + 1}`} class="text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+                      {paragraph}
+                    </p>
+                  ))
+                }
+              </div>
             </div>
           )
         }
@@ -241,42 +243,44 @@ const skillGroupAccents = [
 <style is:global>
   @media (max-width: 639px) {
     .bio-extra-panel {
-      height: 0;
+      display: grid;
+      grid-template-rows: 0fr;
       opacity: 0;
-      overflow: hidden;
       transition:
-        height 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        grid-template-rows 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .bio-extra-panel.is-open {
+      grid-template-rows: 1fr;
       opacity: 1;
+    }
+
+    .bio-extra-inner {
+      min-height: 0;
+      overflow: hidden;
     }
   }
 
   @media (min-width: 640px) {
     .bio-extra-panel {
-      height: auto !important;
-      opacity: 1 !important;
-      overflow: visible !important;
+      display: block;
+      opacity: 1;
     }
   }
 
   .bio-word {
     display: inline-block;
     opacity: 0;
-    transform: translateY(6px);
-    filter: blur(2px);
+    transform: translate3d(0, 5px, 0);
     transition:
-      opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
-      filter 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .bio-word.is-revealed {
     opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
+    transform: translate3d(0, 0, 0);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -287,7 +291,6 @@ const skillGroupAccents = [
     .bio-word {
       opacity: 1;
       transform: none;
-      filter: none;
       transition: none;
     }
   }
@@ -301,8 +304,6 @@ const skillGroupAccents = [
     var iconEl = document.getElementById('about-bio-toggle-icon');
 
     if (!toggleBtn || !extraEl || !labelEl || !iconEl) return;
-
-    var collapseTimer = null;
 
     function getLabels() {
       var isEn = document.documentElement.dataset.lang === 'en';
@@ -334,7 +335,7 @@ const skillGroupAccents = [
           var span = document.createElement('span');
           span.className = 'bio-word';
           span.textContent = word;
-          span.style.transitionDelay = wordIndex * 16 + 'ms';
+          span.style.transitionDelay = wordIndex * 14 + 'ms';
           p.appendChild(span);
           if (idx < words.length - 1) {
             p.appendChild(document.createTextNode(' '));
@@ -355,71 +356,17 @@ const skillGroupAccents = [
     }
 
     function expandPanel() {
-      if (collapseTimer) {
-        clearTimeout(collapseTimer);
-        collapseTimer = null;
-      }
-
-      var startHeight = extraEl.getBoundingClientRect().height;
-      var startOpacity = window.getComputedStyle(extraEl).opacity;
-
       animateWords();
       extraEl.classList.add('is-open');
-
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        extraEl.style.height = 'auto';
-        extraEl.style.opacity = '1';
-        return;
-      }
-
-      extraEl.style.height = 'auto';
-      var targetHeight = extraEl.scrollHeight;
-      extraEl.style.height = startHeight + 'px';
-      extraEl.style.opacity = startOpacity;
-      void extraEl.offsetHeight;
-
-      requestAnimationFrame(function () {
-        extraEl.style.height = targetHeight + 'px';
-        extraEl.style.opacity = '1';
-      });
-
-      collapseTimer = setTimeout(function () {
-        if (toggleBtn.getAttribute('aria-expanded') === 'true') {
-          extraEl.style.height = 'auto';
-        }
-      }, 980);
     }
 
     function collapsePanel() {
-      if (collapseTimer) {
-        clearTimeout(collapseTimer);
-        collapseTimer = null;
-      }
-
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        extraEl.classList.remove('is-open');
-        extraEl.style.height = '0px';
-        extraEl.style.opacity = '0';
-        return;
-      }
-
-      var currentHeight = extraEl.getBoundingClientRect().height;
-      var currentOpacity = window.getComputedStyle(extraEl).opacity;
-      extraEl.style.height = currentHeight + 'px';
-      extraEl.style.opacity = currentOpacity;
-      void extraEl.offsetHeight;
-
       var spans = extraEl.querySelectorAll('.bio-word');
       spans.forEach(function (span) {
         span.style.transitionDelay = '0ms';
         span.classList.remove('is-revealed');
       });
-
-      requestAnimationFrame(function () {
-        extraEl.classList.remove('is-open');
-        extraEl.style.height = '0px';
-        extraEl.style.opacity = '0';
-      });
+      extraEl.classList.remove('is-open');
     }
 
     toggleBtn.addEventListener('click', function () {
