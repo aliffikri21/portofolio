@@ -260,7 +260,12 @@ const ogImageUrl = canonicalUrl
             if (event.ctrlKey || event.metaKey) return;
 
             var el = event.target instanceof Element ? event.target : null;
-            if (el && (el.closest('[data-design-track]') || el.closest('#project-lightbox'))) {
+            if (
+              el &&
+              (el.closest('[data-design-track]') ||
+                el.closest('#project-lightbox') ||
+                el.closest('#chat-assistant-panel'))
+            ) {
               return;
             }
 

@@ -79,6 +79,18 @@ export interface ProfileData {
   };
 }
 
+const getAge = (birthYear: number, birthMonth: number, birthDay: number): number => {
+  const today = new Date();
+  let age = today.getFullYear() - birthYear;
+  const monthDiff = today.getMonth() + 1 - birthMonth;
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDay)) {
+    age -= 1;
+  }
+  return age;
+};
+
+const currentAge = getAge(2004, 1, 21);
+
 export const profile: ProfileData = {
   name: 'Alif Fikri',
   monogram: 'AF',
@@ -107,8 +119,9 @@ export const profile: ProfileData = {
     eyebrow: 'Tentang',
     heading: 'Desain yang rapi, kode yang membumi.',
     paragraphs: [
-      'Saya Alif Fikri, seorang Multimedia & Web Developer yang menempuh pendidikan D4 Teknologi Rekayasa Multimedia di Politeknik Dewantara.',
-      'Ketertarikan saya berada di persimpangan antara pengembangan web, perancangan antarmuka, dan pengolahan multimedia—membangun produk digital praktis yang mudah dipahami dan nyaman digunakan.',
+      `Saya Alif Fikri, anak sulung dari tiga bersaudara dengan dua adik perempuan, lahir di Kota Palopo, Sulawesi Selatan pada 21 Januari 2004 (${currentAge} tahun). Saat ini saya menempuh pendidikan D4 Teknologi Rekayasa Multimedia di Politeknik Dewantara dan berkarya di bidang pengembangan web serta multimedia.`,
+      'Ketertarikan saya pada dunia komputer sudah tumbuh sejak duduk di bangku TK di usia 5 tahun. Saya tipe orang yang selalu penasaran dengan hal-hal yang terlintas di kepala. Sejak kecil saya terbiasa mengotak-atik pengaturan laptop, lalu tertantang mencari sendiri solusinya setiap kali menemukan masalah.',
+      'Rasa ingin tahu itu yang akhirnya membawa saya ke persimpangan antara pengembangan web, desain antarmuka, dan pengolahan multimedia untuk membangun produk digital praktis yang rapi, mudah dipahami, dan nyaman digunakan.',
     ],
     skillsHeading: 'Tools & Technologies',
     skills: [

@@ -1,0 +1,404 @@
+---
+import { profile } from '../data/profile';
+import { projects } from '../data/projects';
+import { designs } from '../data/designs';
+
+const email = profile.contact.email;
+const socials = profile.contact.socials.filter((s) => s.href.trim().length > 0);
+const projectCount = projects.length;
+const designCount = designs.length;
+---
+
+<!-- Floating Portfolio Assistant Panel -->
+<section
+  id="chat-assistant-panel"
+  role="dialog"
+  aria-modal="false"
+  aria-label="Portfolio Assistant"
+  class="fixed right-3 bottom-28 z-50 hidden w-[min(82vw,295px)] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl sm:right-6 sm:bottom-[5.5rem] sm:w-[340px] sm:rounded-3xl"
+>
+  <!-- Header -->
+  <div class="flex items-center justify-between gap-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-main)] px-3.5 py-2.5 sm:px-4 sm:py-3">
+    <div class="flex items-center gap-2">
+      <img
+        src={profile.avatar.src}
+        alt={profile.name}
+        width="32"
+        height="32"
+        class="h-7 w-7 rounded-lg border border-[var(--border-subtle)] object-cover sm:h-8 sm:w-8 sm:rounded-xl"
+      />
+      <div>
+        <p class="text-xs font-extrabold tracking-tight text-[var(--text-primary)]">
+          Alif Assistant
+        </p>
+        <p data-chat-subtitle class="text-[10px] text-[var(--text-muted)] sm:text-[11px]">
+          Tanya cepat seputar portofolio
+        </p>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="chat-close-btn"
+      aria-label="Tutup asisten"
+      class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] sm:h-8 sm:w-8"
+    >
+      <svg
+        class="h-3.5 w-3.5 sm:h-4 sm:w-4"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Messages Container -->
+  <div
+    id="chat-messages"
+    class="horizontal-scroll flex max-h-44 min-h-24 flex-col gap-2 overflow-y-auto p-3 text-xs leading-relaxed sm:max-h-60 sm:min-h-36 sm:gap-2.5 sm:p-4 sm:text-[13px]"
+  >
+    <div class="max-w-[90%] self-start rounded-2xl rounded-tl-sm border border-[var(--border-subtle)] bg-[var(--bg-main)] px-3 py-2 text-[var(--text-primary)] sm:px-3.5 sm:py-2.5">
+      <span data-chat-welcome>
+        Halo! Saya asisten portofolio Alif Fikri. Pilih topik di bawah untuk melihat informasi.
+      </span>
+    </div>
+  </div>
+
+  <!-- Quick Prompt Chips -->
+  <div
+    id="chat-quick-prompts"
+    class="flex flex-wrap gap-1.5 border-t border-[var(--border-subtle)] bg-[var(--bg-main)]/75 px-3 py-2.5 sm:px-3.5 sm:py-3"
+  >
+  </div>
+</section>
+
+  <!-- Floating Toggle Button (Right-edge sidepanel tab on mobile, circle bubble on desktop) -->
+  <div class="fixed top-[64%] right-0 z-50 flex -translate-y-1/2 justify-end sm:top-auto sm:right-6 sm:bottom-6 sm:translate-y-0">
+    <button
+      type="button"
+      id="chat-toggle-btn"
+      aria-expanded="false"
+      aria-controls="chat-assistant-panel"
+      aria-label="Buka asisten portofolio"
+      class="group relative inline-flex h-12 w-10 cursor-pointer items-center justify-center rounded-l-2xl rounded-r-none border border-r-0 border-[var(--border-strong)] bg-[var(--text-primary)] pl-0.5 text-[var(--bg-main)] shadow-xl transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105 active:scale-95 sm:h-13 sm:w-13 sm:rounded-full sm:border-r sm:pl-0"
+    >
+      <span
+        aria-hidden="true"
+        class="absolute top-1.5 left-1.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--bg-main)] bg-[var(--accent-yellow)] sm:-top-0.5 sm:-right-0.5 sm:left-auto sm:h-3 sm:w-3"
+      ></span>
+      <svg
+        id="chat-icon-open"
+        class="h-5 w-5"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+      </svg>
+      <svg
+        id="chat-icon-close"
+        class="hidden h-5 w-5"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+
+<script is:inline define:vars={{ email, socials, projectCount, designCount }}>
+  (function () {
+    var toggleBtn = document.getElementById('chat-toggle-btn');
+    var closeBtn = document.getElementById('chat-close-btn');
+    var panel = document.getElementById('chat-assistant-panel');
+    var openIcon = document.getElementById('chat-icon-open');
+    var closeIcon = document.getElementById('chat-icon-close');
+    var messagesEl = document.getElementById('chat-messages');
+    var promptsEl = document.getElementById('chat-quick-prompts');
+    var subtitleEl = document.querySelector('[data-chat-subtitle]');
+    var welcomeEl = document.querySelector('[data-chat-welcome]');
+
+    if (!toggleBtn || !closeBtn || !panel || !messagesEl || !promptsEl) {
+      return;
+    }
+
+    var uiCopy = {
+      id: {
+        subtitle: 'Tanya cepat seputar portofolio',
+        welcome:
+          'Halo! Saya asisten portofolio Alif Fikri. Pilih topik di bawah untuk melihat informasi.',
+        openLabel: 'Buka asisten portofolio',
+        closeLabel: 'Tutup asisten portofolio',
+        prompts: [
+          { key: 'profile', label: 'Siapa Alif?' },
+          { key: 'projects', label: 'Proyek Web' },
+          { key: 'designs', label: 'Karya Desain' },
+          { key: 'skills', label: 'Keahlian' },
+          { key: 'experience', label: 'Pengalaman' },
+          { key: 'contact', label: 'Kontak' },
+        ],
+      },
+      en: {
+        subtitle: 'Quick Q&A about this portfolio',
+        welcome:
+          "Hi! I'm Alif Fikri's portfolio assistant. Pick a topic below to explore.",
+        openLabel: 'Open portfolio assistant',
+        closeLabel: 'Close portfolio assistant',
+        prompts: [
+          { key: 'profile', label: 'Who is Alif?' },
+          { key: 'projects', label: 'Web Projects' },
+          { key: 'designs', label: 'Design Works' },
+          { key: 'skills', label: 'Skills' },
+          { key: 'experience', label: 'Experience' },
+          { key: 'contact', label: 'Contact' },
+        ],
+      },
+    };
+
+    function getLang() {
+      return document.documentElement.dataset.lang === 'en' ? 'en' : 'id';
+    }
+
+    function setOpen(isOpen) {
+      panel.classList.toggle('hidden', !isOpen);
+      panel.classList.toggle('flex', isOpen);
+      toggleBtn.classList.toggle('max-sm:hidden', isOpen);
+      if (openIcon && closeIcon) {
+        openIcon.classList.toggle('hidden', isOpen);
+        closeIcon.classList.toggle('hidden', !isOpen);
+      }
+      var lang = getLang();
+      toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', isOpen ? uiCopy[lang].closeLabel : uiCopy[lang].openLabel);
+    }
+
+    function buildReply(query, lang) {
+      var q = query.toLowerCase();
+
+      if (/siapa|profil|tentang|kuliah|kampus|pendidikan|who|about|education|alif/.test(q)) {
+        return lang === 'en'
+          ? {
+              text: 'Alif Fikri is a Multimedia / Web Developer pursuing a D4 in Multimedia Engineering Technology at Politeknik Dewantara. He focuses on web development, interface design, multimedia, and practical digital products.',
+              links: [{ label: 'Go to About', href: '#tentang' }],
+            }
+          : {
+              text: 'Alif Fikri adalah Multimedia / Web Developer yang menempuh D4 Teknologi Rekayasa Multimedia di Politeknik Dewantara. Fokusnya ada pada pengembangan web, desain antarmuka, multimedia, dan produk digital praktis.',
+              links: [{ label: 'Lihat Tentang', href: '#tentang' }],
+            };
+      }
+
+      if (/proyek|project|web|ruangtemu|himpunan|undangan|github|kode|code/.test(q)) {
+        return lang === 'en'
+          ? {
+              text:
+                'There are ' +
+                projectCount +
+                ' featured web projects: 1) RUANGTEMU (Next.js, Supabase Storage, PostgreSQL), 2) Multimedia Student Association Web Platform (WIP · React, Firebase), and 3) Digital Wedding Invitation (HTML, CSS, JS).',
+              links: [
+                { label: 'View Web Projects', href: '#karya' },
+                { label: 'GitHub', href: 'https://github.com/aliffikri21', external: true },
+              ],
+            }
+          : {
+              text:
+                'Ada ' +
+                projectCount +
+                ' proyek web utama: 1) RUANGTEMU (Next.js, Supabase Storage, PostgreSQL), 2) Web Himpunan Teknologi Rekayasa Multimedia (WIP · React, Firebase), dan 3) Undangan Digital (HTML, CSS, JS).',
+              links: [
+                { label: 'Lihat Proyek Web', href: '#karya' },
+                { label: 'GitHub', href: 'https://github.com/aliffikri21', external: true },
+              ],
+            };
+      }
+
+      if (/desain|design|grafis|graphic|poster|jahim|baju|jaket|logo|kemasan|uiux|behance/.test(q)) {
+        return lang === 'en'
+          ? {
+              text:
+                'In Graphic Design, Alif has ' +
+                designCount +
+                ' showcased works covering Apparel (Organization Jacket), Posters, Branding (Logo & Packaging), UI/UX Exploration, and Twibbon.',
+              links: [
+                { label: 'View Design Gallery', href: '#desain' },
+                { label: 'Behance', href: 'https://www.behance.net/aliffikri5', external: true },
+              ],
+            }
+          : {
+              text:
+                'Di bidang Desain Grafis, terdapat ' +
+                designCount +
+                ' karya pilihan meliputi Apparel (Jaket Himpunan), Poster, Branding (Logo & Kemasan), Eksplorasi UI/UX, dan Twibbon.',
+              links: [
+                { label: 'Lihat Galeri Desain', href: '#desain' },
+                { label: 'Behance', href: 'https://www.behance.net/aliffikri5', external: true },
+              ],
+            };
+      }
+
+      if (/skill|keahlian|tech|stack|tools|bahasa|framework/.test(q)) {
+        return lang === 'en'
+          ? {
+              text: 'Tools & Technologies: HTML, CSS, JavaScript, PHP, Laravel, Next.js, Tailwind CSS, Bootstrap, Figma, MySQL/MariaDB, Linux, plus Python, OpenCV, and MediaPipe from multimedia project experience.',
+              links: [{ label: 'See Skills', href: '#tentang' }],
+            }
+          : {
+              text: 'Tools & Technologies yang digunakan: HTML, CSS, JavaScript, PHP, Laravel, Next.js, Tailwind CSS, Bootstrap, Figma, MySQL/MariaDB, Linux, serta Python, OpenCV, dan MediaPipe.',
+              links: [{ label: 'Lihat Keahlian', href: '#tentang' }],
+            };
+      }
+
+      if (/pengalaman|experience|kerja|magang|intern|organisasi|ketua|photobooth/.test(q)) {
+        return lang === 'en'
+          ? {
+              text: 'Work & Organization Experience: Branch Asset & General Services Intern at Alfamart, Freelance Photobooth Crew at RUANGTEMU, Chairperson of the Multimedia Student Association (2023–2024), Full-Time Photographer at FIXCOLOUR Studio, and IT Support Intern at Gammara Hotel Makassar.',
+              links: [{ label: 'View Timeline', href: '#tentang' }],
+            }
+          : {
+              text: 'Pengalaman Kerja & Organisasi: Internship Branch Asset & General Services (Alfamart), Freelance Crew Photobooth (RUANGTEMU), Ketua Umum Himpunan Mahasiswa Multimedia (2023–2024), Photographer (FIXCOLOUR Studio), dan IT Support Internship (Gammara Hotel Makassar).',
+              links: [{ label: 'Lihat Pengalaman', href: '#tentang' }],
+            };
+      }
+
+      if (/kontak|contact|email|wa|whatsapp|instagram|linkedin|hubungi|hire|freelance/.test(q)) {
+        var contactLinks = [{ label: 'WhatsApp', href: 'https://wa.me/6285243306388', external: true }];
+        if (email) {
+          contactLinks.unshift({ label: email, href: 'mailto:' + email, external: false });
+        }
+        if (socials && socials.length) {
+          var ln = socials.find(function (s) {
+            return s.label.toLowerCase() === 'linkedin';
+          });
+          if (ln) contactLinks.push({ label: 'LinkedIn', href: ln.href, external: true });
+        }
+        return lang === 'en'
+          ? {
+              text: 'You can reach Alif directly via email (' + email + '), WhatsApp, Instagram, Behance, GitHub, or LinkedIn.',
+              links: contactLinks,
+            }
+          : {
+              text: 'Anda bisa menghubungi Alif langsung melalui email (' + email + '), WhatsApp, Instagram, Behance, GitHub, atau LinkedIn.',
+              links: contactLinks,
+            };
+      }
+
+      return lang === 'en'
+        ? {
+            text: 'I can help answer questions about Alif’s profile, web projects, graphic design works, skills, work experience, or contact channels. Try clicking one of the topic chips below!',
+            links: [],
+          }
+        : {
+            text: 'Saya bisa membantu menjawab seputar profil Alif, proyek web, karya desain grafis, keahlian, pengalaman kerja, atau cara menghubungi. Silakan pilih salah satu topik di bawah!',
+            links: [],
+          };
+    }
+
+    function appendMessage(sender, payload) {
+      var bubble = document.createElement('div');
+      if (sender === 'user') {
+        bubble.className =
+          'max-w-[85%] self-end rounded-2xl rounded-tr-sm bg-[var(--accent-yellow)] px-3.5 py-2 font-semibold text-[var(--accent-ink)]';
+        bubble.textContent = payload;
+      } else {
+        bubble.className =
+          'max-w-[90%] self-start rounded-2xl rounded-tl-sm border border-[var(--border-subtle)] bg-[var(--bg-main)] px-3.5 py-2.5 text-[var(--text-primary)]';
+        var p = document.createElement('p');
+        p.textContent = payload.text;
+        bubble.appendChild(p);
+
+        if (payload.links && payload.links.length) {
+          var row = document.createElement('div');
+          row.className = 'mt-2 flex flex-wrap gap-1.5';
+          payload.links.forEach(function (lnk) {
+            var a = document.createElement('a');
+            a.href = lnk.href;
+            a.textContent = lnk.label;
+            a.className =
+              'inline-flex items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-yellow)]';
+            if (lnk.external) {
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+            }
+            row.appendChild(a);
+          });
+          bubble.appendChild(row);
+        }
+      }
+
+      messagesEl.appendChild(bubble);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function handleQuery(text) {
+      var trimmed = text.trim();
+      if (!trimmed) return;
+      appendMessage('user', trimmed);
+      var lang = getLang();
+      var reply = buildReply(trimmed, lang);
+      setTimeout(function () {
+        appendMessage('bot', reply);
+      }, 180);
+    }
+
+    function renderPrompts() {
+      var lang = getLang();
+      var copy = uiCopy[lang];
+      if (subtitleEl) subtitleEl.textContent = copy.subtitle;
+      if (welcomeEl) welcomeEl.textContent = copy.welcome;
+      var isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-label', isOpen ? copy.closeLabel : copy.openLabel);
+
+      promptsEl.innerHTML = '';
+      copy.prompts.forEach(function (item) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = item.label;
+        btn.className =
+          'cursor-pointer rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-yellow)] hover:bg-[var(--bg-surface-hover)]';
+        btn.addEventListener('click', function () {
+          handleQuery(item.label);
+        });
+        promptsEl.appendChild(btn);
+      });
+    }
+
+    toggleBtn.addEventListener('click', function () {
+      var expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setOpen(!expanded);
+    });
+
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      toggleBtn.focus();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggleBtn.focus();
+      }
+    });
+
+    window.addEventListener('langchange', renderPrompts);
+    renderPrompts();
+  })();
+</script>

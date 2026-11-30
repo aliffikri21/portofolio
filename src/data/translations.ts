@@ -76,9 +76,11 @@ export const enTranslations: Record<string, string> = {
   'about.eyebrow': 'About',
   'about.heading': 'Clean design, grounded code.',
   'about.p.0':
-    "I'm Alif Fikri, a Multimedia & Web Developer pursuing an Applied Bachelor (D4) in Multimedia Engineering Technology at Politeknik Dewantara.",
+    "I'm Alif Fikri, the oldest of three siblings with two younger sisters, born in Palopo, South Sulawesi on January 21, 2004 (22 years old). I'm currently pursuing an Applied Bachelor (D4) in Multimedia Engineering Technology at Politeknik Dewantara while building web and multimedia projects.",
   'about.p.1':
-    'My interests sit at the intersection of web development, interface design, and multimedia processing—building practical digital products that are clear and comfortable to use.',
+    "My curiosity about computers started early, back when I was five years old in kindergarten. I've always loved figuring out how things work, growing up tinkering with laptop settings and tracking down fixes for whatever I broke along the way.",
+  'about.p.2':
+    'That same curiosity now guides my work at the intersection of web development, interface design, and multimedia to create practical digital products that feel clean, clear, and comfortable to use.',
   'about.edu.label': 'Education',
   'about.edu.program': 'D4 Multimedia Engineering Technology',
   'about.skills.cat.2': 'Database & Systems',
