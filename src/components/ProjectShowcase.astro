@@ -8,15 +8,16 @@ import DesignGallery from './DesignGallery.astro';
   <!-- Editorial Split Section Header -->
   <div data-reveal class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
     <div>
-      <p class="font-editorial-serif text-xl italic tracking-wide text-[var(--text-muted)] sm:text-2xl">
+      <p data-i18n="projects.eyebrow" class="font-editorial-serif text-xl italic tracking-wide text-[var(--text-muted)] sm:text-2xl">
         Proyek Web
       </p>
       <h2 class="mt-1.5 text-4xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-5xl">
-        Karya <span class="sticker-pill bg-[var(--accent-mint)]">pilihan</span>.
+        <span data-i18n="projects.title.prefix">Karya</span>{' '}
+        <span data-i18n="projects.title.pill" class="sticker-pill bg-[var(--accent-mint)]">pilihan</span>.
       </h2>
     </div>
 
-    <p class="max-w-md text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+    <p data-i18n="projects.intro" class="max-w-md text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
       Beberapa proyek website yang mencerminkan fokus saya pada pengembangan web, antarmuka pengguna, dan pengalaman digital.
     </p>
   </div>

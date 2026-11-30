@@ -1,7 +1,6 @@
 ---
 import { profile } from '../data/profile';
 import type { ExperienceItem } from '../data/profile';
-import SectionHeading from './SectionHeading.astro';
 
 const accentMap: Record<NonNullable<ExperienceItem['accentColor']>, string> = {
   yellow: 'var(--accent-yellow)',
@@ -21,7 +20,14 @@ const skillGroupAccents = [
 
 <section id="tentang" class="editorial-divider mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 xl:px-16">
   <div data-reveal>
-    <SectionHeading eyebrow={profile.about.eyebrow} title={profile.about.heading} />
+    <div class="mb-10 max-w-2xl sm:mb-12">
+      <p data-i18n="about.eyebrow" class="font-editorial-serif text-xl italic tracking-wide text-[var(--text-muted)] sm:text-2xl">
+        {profile.about.eyebrow}
+      </p>
+      <h2 data-i18n="about.heading" class="mt-1.5 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        {profile.about.heading}
+      </h2>
+    </div>
   </div>
 
   <!-- Asymmetric Bento Grid: Bio & Tools -->
@@ -34,8 +40,8 @@ const skillGroupAccents = [
     >
       <div class="space-y-4">
         {
-          profile.about.paragraphs.map((paragraph) => (
-            <p class="text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+          profile.about.paragraphs.map((paragraph, pIdx) => (
+            <p data-i18n={`about.p.${pIdx}`} class="text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
               {paragraph}
             </p>
           ))
@@ -47,10 +53,10 @@ const skillGroupAccents = [
           aria-hidden="true"
           class="absolute top-0 bottom-0 left-0 w-1.5 bg-[var(--accent-yellow)]"
         />
-        <span class="inline-block rounded-full bg-[var(--accent-yellow)] px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-[var(--accent-ink)] uppercase">
+        <span data-i18n="about.edu.label" class="inline-block rounded-full bg-[var(--accent-yellow)] px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-[var(--accent-ink)] uppercase">
           Pendidikan
         </span>
-        <p class="mt-2.5 text-base font-bold text-[var(--text-primary)]">
+        <p data-i18n="about.edu.program" class="mt-2.5 text-base font-bold text-[var(--text-primary)]">
           {profile.education.program}
         </p>
         <p class="text-sm text-[var(--text-muted)]">{profile.education.institution}</p>
@@ -71,6 +77,7 @@ const skillGroupAccents = [
         {
           profile.about.skills.map((group, index) => {
             const accent = skillGroupAccents[index % skillGroupAccents.length];
+            const catKey = index >= 2 ? `about.skills.cat.${index}` : undefined;
             return (
               <div class="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-main)] p-4 pl-5">
                 <div
@@ -80,6 +87,7 @@ const skillGroupAccents = [
                 />
                 <div class="mb-3 flex items-center gap-2">
                   <span
+                    data-i18n={catKey}
                     class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent-ink)]"
                     style={`background-color: ${accent};`}
                   >
@@ -112,14 +120,14 @@ const skillGroupAccents = [
       <div class="mt-12 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
         <div data-reveal class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <p class="font-editorial-serif text-xl italic text-[var(--text-muted)]">
+            <p data-i18n="exp.eyebrow" class="font-editorial-serif text-xl italic text-[var(--text-muted)]">
               {profile.experience.eyebrow}
             </p>
-            <h3 class="mt-1 text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            <h3 data-i18n="exp.heading" class="mt-1 text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl">
               {profile.experience.heading}
             </h3>
           </div>
-          <span class="text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+          <span data-i18n="exp.count" class="text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
             {profile.experience.items.length} Pengalaman
           </span>
         </div>
@@ -137,10 +145,14 @@ const skillGroupAccents = [
                 <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
                   <div>
                     <div class="flex flex-wrap items-center gap-2.5">
-                      <h4 class="text-lg font-extrabold tracking-tight text-[var(--text-primary)]">
+                      <h4
+                        data-i18n={index === 1 || index === 2 ? `exp.${index}.role` : undefined}
+                        class="text-lg font-extrabold tracking-tight text-[var(--text-primary)]"
+                      >
                         {exp.role}
                       </h4>
                       <span
+                        data-i18n={index === 2 ? 'exp.2.org' : undefined}
                         class="inline-block rounded-xl px-3 py-1 text-xs leading-snug font-bold text-[var(--accent-ink)] sm:rounded-full sm:px-2.5 sm:py-0.5 sm:leading-normal"
                         style={`background-color: ${dotColor};`}
                       >
@@ -150,7 +162,10 @@ const skillGroupAccents = [
                   </div>
 
                   {metaParts.length > 0 && (
-                    <p class="shrink-0 text-xs font-medium text-[var(--text-muted)] sm:text-right">
+                    <p
+                      data-i18n={`exp.${index}.meta`}
+                      class="shrink-0 text-xs font-medium text-[var(--text-muted)] sm:text-right"
+                    >
                       {metaParts.join(' · ')}
                     </p>
                   )}
@@ -161,14 +176,14 @@ const skillGroupAccents = [
                 )}
 
                 <ul class="mt-3.5 space-y-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
-                  {exp.highlights.map((item) => (
+                  {exp.highlights.map((item, hIdx) => (
                     <li class="flex items-start gap-2.5">
                       <span
                         class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
                         style={`background-color: ${dotColor};`}
                         aria-hidden="true"
                       />
-                      <span>{item}</span>
+                      <span data-i18n={`exp.${index}.h.${hIdx}`}>{item}</span>
                     </li>
                   ))}
                 </ul>

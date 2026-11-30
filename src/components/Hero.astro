@@ -31,7 +31,7 @@ const headlineTokens: HeadlineToken[] = [
   <!-- Editorial Centered Masthead -->
   <div class="mx-auto max-w-3xl text-center">
     <div class="load-el mb-4 flex flex-wrap items-center justify-center gap-2.5" style="--el-delay: 40ms;">
-      <span class="font-editorial-serif text-xl italic text-[var(--text-muted)] sm:text-2xl">
+      <span data-i18n="hero.greeting" class="font-editorial-serif text-xl italic text-[var(--text-muted)] sm:text-2xl">
         {profile.hero.greeting}
       </span>
       <span
@@ -60,7 +60,7 @@ const headlineTokens: HeadlineToken[] = [
         style="--el-delay: 1120ms;"
       >
         <span class="inline-flex -rotate-6 items-center gap-1.5">
-          <span class="font-editorial-serif text-base italic text-[var(--text-muted)]">
+          <span data-i18n="hero.annotation.left" class="font-editorial-serif text-base italic text-[var(--text-muted)]">
             pencet agar berubah
           </span>
           <svg
@@ -113,7 +113,7 @@ const headlineTokens: HeadlineToken[] = [
               stroke-linejoin="round"
             />
           </svg>
-          <span class="font-editorial-serif text-base italic text-[var(--text-muted)]">
+          <span data-i18n="hero.annotation.right" class="font-editorial-serif text-base italic text-[var(--text-muted)]">
             klik ini juga
           </span>
         </span>
@@ -179,7 +179,7 @@ const headlineTokens: HeadlineToken[] = [
             return (
               <>
                 <span class="load-word" style={`--word-i: ${index};`}>
-                  {token.text}{isLast ? '.' : ''}
+                  <span data-i18n={`hero.word.${index}`}>{token.text}</span>{isLast ? '.' : ''}
                 </span>
                 {isLast ? '' : ' '}
               </>
@@ -215,7 +215,7 @@ const headlineTokens: HeadlineToken[] = [
               stroke-linejoin="round"
             />
           </svg>
-          <span class="font-editorial-serif text-base italic text-[var(--text-muted)]">
+          <span data-i18n="hero.annotation.mobile" class="font-editorial-serif text-base italic text-[var(--text-muted)]">
             pencet teks berwarna di atas agar berubah
           </span>
         </span>
@@ -223,6 +223,7 @@ const headlineTokens: HeadlineToken[] = [
     </div>
 
     <p
+      data-i18n="hero.copy"
       class="load-el mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg"
       style="--el-delay: 1080ms;"
     >
@@ -254,7 +255,7 @@ const headlineTokens: HeadlineToken[] = [
               <rect width="7" height="7" x="3" y="14" rx="1" />
             </svg>
           </span>
-          <span>{profile.hero.primaryCta}</span>
+          <span data-i18n="hero.cta.primary">{profile.hero.primaryCta}</span>
           <svg
             class="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0.5"
             xmlns="http://www.w3.org/2000/svg"
@@ -294,7 +295,7 @@ const headlineTokens: HeadlineToken[] = [
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
             </svg>
           </span>
-          <span>{profile.hero.secondaryCta}</span>
+          <span data-i18n="hero.cta.secondary">{profile.hero.secondaryCta}</span>
         </a>
       </div>
     </div>
@@ -459,7 +460,7 @@ const headlineTokens: HeadlineToken[] = [
                     stroke-linejoin="round"
                   />
                 </svg>
-                <span class="font-editorial-serif text-base italic opacity-75">ini saya</span>
+                <span data-i18n="hero.annotation.me" class="font-editorial-serif text-base italic opacity-75">ini saya</span>
               </span>
             </span>
           </div>
@@ -480,9 +481,9 @@ const headlineTokens: HeadlineToken[] = [
       <div
         class="bento-tile flex h-full flex-col justify-between bg-[var(--accent-yellow)] p-5 text-[var(--accent-ink)] hover:scale-[1.03] hover:rotate-1 sm:p-6 lg:-rotate-1 lg:-translate-y-2 lg:hover:-rotate-2"
       >
-        <p class="text-[11px] font-bold tracking-wider uppercase opacity-75">Pendidikan</p>
+        <p data-i18n="hero.card.edu.label" class="text-[11px] font-bold tracking-wider uppercase opacity-75">Pendidikan</p>
         <div class="mt-5">
-          <p class="text-base leading-snug font-extrabold tracking-tight">
+          <p data-i18n="hero.card.edu.program" class="text-base leading-snug font-extrabold tracking-tight">
             {profile.education.program}
           </p>
           <p class="mt-1 text-xs font-semibold opacity-80">{profile.education.institution}</p>
@@ -495,7 +496,7 @@ const headlineTokens: HeadlineToken[] = [
       <div
         class="bento-tile flex h-full flex-col justify-between border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 hover:scale-[1.03] hover:-rotate-1 sm:p-6 lg:rotate-1 lg:-translate-y-2 lg:hover:rotate-2"
       >
-        <p class="text-[11px] font-bold tracking-wider text-[var(--text-muted)] uppercase">
+        <p data-i18n="hero.card.interest.label" class="text-[11px] font-bold tracking-wider text-[var(--text-muted)] uppercase">
           Area Minat
         </p>
         <div class="mt-4 flex flex-wrap gap-1.5">
@@ -557,8 +558,8 @@ const headlineTokens: HeadlineToken[] = [
         </div>
 
         <div class="mt-5">
-          <p class="text-base leading-tight font-extrabold tracking-tight">Karya Pilihan</p>
-          <p class="mt-1 text-xs font-semibold opacity-75">Web &amp; Desain</p>
+          <p data-i18n="hero.card.work.title" class="text-base leading-tight font-extrabold tracking-tight">Karya Pilihan</p>
+          <p data-i18n="hero.card.work.sub" class="mt-1 text-xs font-semibold opacity-75">Web &amp; Desain</p>
         </div>
       </div>
     </div>
@@ -571,19 +572,39 @@ const headlineTokens: HeadlineToken[] = [
     var textEl = pill ? pill.querySelector('[data-cycle-text]') : null;
     if (!pill || !textEl) return;
 
-    var variants = [
-      { text: 'antarmuka web', color: 'var(--accent-yellow)' },
-      { text: 'desain grafis', color: 'var(--accent-mint)' },
-      { text: 'pengalaman digital', color: 'var(--accent-coral)' },
-      { text: 'sistem interaktif', color: 'var(--accent-purple)' },
-      { text: 'identitas visual', color: 'var(--accent-blue)' },
-    ];
+    var variantsByLang = {
+      id: [
+        { text: 'antarmuka web', color: 'var(--accent-yellow)' },
+        { text: 'desain grafis', color: 'var(--accent-mint)' },
+        { text: 'pengalaman digital', color: 'var(--accent-coral)' },
+        { text: 'sistem interaktif', color: 'var(--accent-purple)' },
+        { text: 'identitas visual', color: 'var(--accent-blue)' },
+      ],
+      en: [
+        { text: 'web interfaces', color: 'var(--accent-yellow)' },
+        { text: 'graphic design', color: 'var(--accent-mint)' },
+        { text: 'digital experiences', color: 'var(--accent-coral)' },
+        { text: 'interactive systems', color: 'var(--accent-purple)' },
+        { text: 'visual identity', color: 'var(--accent-blue)' },
+      ],
+    };
 
     var currentIndex = 0;
 
+    function syncPill1() {
+      var lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'id';
+      var next = variantsByLang[lang][currentIndex];
+      textEl.textContent = next.text;
+      pill.style.backgroundColor = next.color;
+    }
+
+    window.addEventListener('langchange', syncPill1);
+    syncPill1();
+
     pill.addEventListener('click', function () {
-      currentIndex = (currentIndex + 1) % variants.length;
-      var next = variants[currentIndex];
+      var lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'id';
+      currentIndex = (currentIndex + 1) % variantsByLang[lang].length;
+      var next = variantsByLang[lang][currentIndex];
       textEl.classList.remove('pill-text-swap');
       void textEl.offsetWidth;
       textEl.textContent = next.text;
@@ -601,19 +622,39 @@ const headlineTokens: HeadlineToken[] = [
     var textEl2 = pill2 ? pill2.querySelector('[data-cycle-text-secondary]') : null;
     if (!pill2 || !textEl2) return;
 
-    var variants2 = [
-      { text: 'multimedia', color: 'var(--accent-blue)' },
-      { text: 'teknologi web', color: 'var(--accent-purple)' },
-      { text: 'kreativitas', color: 'var(--accent-mint)' },
-      { text: 'visual modern', color: 'var(--accent-coral)' },
-      { text: 'ide praktis', color: 'var(--accent-yellow)' },
-    ];
+    var variants2ByLang = {
+      id: [
+        { text: 'multimedia', color: 'var(--accent-blue)' },
+        { text: 'teknologi web', color: 'var(--accent-purple)' },
+        { text: 'kreativitas', color: 'var(--accent-mint)' },
+        { text: 'visual modern', color: 'var(--accent-coral)' },
+        { text: 'ide praktis', color: 'var(--accent-yellow)' },
+      ],
+      en: [
+        { text: 'multimedia', color: 'var(--accent-blue)' },
+        { text: 'web technology', color: 'var(--accent-purple)' },
+        { text: 'creativity', color: 'var(--accent-mint)' },
+        { text: 'modern visuals', color: 'var(--accent-coral)' },
+        { text: 'practical ideas', color: 'var(--accent-yellow)' },
+      ],
+    };
 
     var idx2 = 0;
 
+    function syncPill2() {
+      var lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'id';
+      var next = variants2ByLang[lang][idx2];
+      textEl2.textContent = next.text;
+      pill2.style.backgroundColor = next.color;
+    }
+
+    window.addEventListener('langchange', syncPill2);
+    syncPill2();
+
     pill2.addEventListener('click', function () {
-      idx2 = (idx2 + 1) % variants2.length;
-      var next = variants2[idx2];
+      var lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'id';
+      idx2 = (idx2 + 1) % variants2ByLang[lang].length;
+      var next = variants2ByLang[lang][idx2];
       textEl2.classList.remove('pill-text-swap');
       void textEl2.offsetWidth;
       textEl2.textContent = next.text;

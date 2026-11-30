@@ -1,0 +1,26 @@
+---
+---
+
+<button
+  type="button"
+  data-lang-toggle
+  aria-label="Ubah bahasa ke English"
+  aria-pressed="false"
+  class="inline-flex h-10 cursor-pointer items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs font-bold tracking-wide text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)] sm:h-11 sm:px-3.5"
+>
+  <span data-lang-id class="text-[var(--text-primary)] transition-opacity duration-200">ID</span>
+  <span class="text-[var(--text-muted)] opacity-50" aria-hidden="true">/</span>
+  <span data-lang-en class="text-[var(--text-muted)] opacity-60 transition-opacity duration-200">EN</span>
+</button>
+
+<style>
+  :global(html[data-lang='en']) [data-lang-toggle] [data-lang-id] {
+    color: var(--text-muted);
+    opacity: 0.6;
+  }
+
+  :global(html[data-lang='en']) [data-lang-toggle] [data-lang-en] {
+    color: var(--text-primary);
+    opacity: 1;
+  }
+</style>

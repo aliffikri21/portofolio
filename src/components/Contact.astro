@@ -17,13 +17,13 @@ function getSocialKey(label: string) {
     class="grid items-center gap-8 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 sm:p-10 lg:grid-cols-12"
   >
     <div class="lg:col-span-6">
-      <p class="font-editorial-serif text-xl italic tracking-wide text-[var(--text-muted)] sm:text-2xl">
+      <p data-i18n="contact.eyebrow" class="font-editorial-serif text-xl italic tracking-wide text-[var(--text-muted)] sm:text-2xl">
         {profile.contact.eyebrow}
       </p>
-      <h2 class="mt-1.5 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+      <h2 data-i18n="contact.heading" class="mt-1.5 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
         {profile.contact.heading}
       </h2>
-      <p class="mt-3 max-w-xl text-base leading-relaxed text-[var(--text-muted)]">
+      <p data-i18n="contact.description" class="mt-3 max-w-xl text-base leading-relaxed text-[var(--text-muted)]">
         {profile.contact.description}
       </p>
     </div>
@@ -94,7 +94,7 @@ function getSocialKey(label: string) {
                       <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
                     </svg>
                   </span>
-                  <span data-copy-label>Salin email</span>
+                  <span data-copy-label data-i18n="contact.copy">Salin email</span>
                 </button>
               </div>
             )}
@@ -246,10 +246,11 @@ function getSocialKey(label: string) {
           if (!email || !label || !navigator.clipboard) return;
 
           navigator.clipboard.writeText(email).then(function () {
-            var previous = label.textContent;
-            label.textContent = 'Email disalin!';
+            var isEn = document.documentElement.dataset.lang === 'en';
+            label.textContent = isEn ? 'Email copied!' : 'Email disalin!';
             setTimeout(function () {
-              label.textContent = previous;
+              label.textContent =
+                document.documentElement.dataset.lang === 'en' ? 'Copy email' : 'Salin email';
             }, 2000);
           });
         });

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { profile } from '../data/profile';
+import { enTranslations } from '../data/translations';
 
 interface Props {
   title?: string;
@@ -68,6 +69,18 @@ const ogImageUrl = canonicalUrl
           document.documentElement.dataset.theme = 'dark';
         }
 
+        try {
+          var storedLang = localStorage.getItem('lang');
+          if (storedLang === 'en' || storedLang === 'id') {
+            document.documentElement.dataset.lang = storedLang;
+            document.documentElement.lang = storedLang;
+          } else {
+            document.documentElement.dataset.lang = 'id';
+          }
+        } catch (e) {
+          document.documentElement.dataset.lang = 'id';
+        }
+
         if ('scrollRestoration' in history) {
           history.scrollRestoration = 'manual';
         }
@@ -87,11 +100,66 @@ const ogImageUrl = canonicalUrl
   <body class="antialiased selection:bg-[#F6D45A] selection:text-[#12110F]">
     <a
       href="#main-content"
+      data-i18n="skip.link"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#F6D45A] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#12110F]"
     >
       Lewati ke konten utama
     </a>
     <slot />
+
+    <script is:inline define:vars={{ enTranslations, idTitle: profile.seo.title }}>
+      (function () {
+        var nodes = document.querySelectorAll('[data-i18n]');
+        nodes.forEach(function (el) {
+          el.dataset.i18nId = el.textContent || '';
+        });
+
+        function syncLangButtons(lang) {
+          document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
+            btn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+            btn.setAttribute(
+              'aria-label',
+              lang === 'en' ? 'Switch language to Indonesian' : 'Ubah bahasa ke English'
+            );
+          });
+        }
+
+        function applyLanguage(lang) {
+          document.documentElement.dataset.lang = lang;
+          document.documentElement.lang = lang;
+          document.title = lang === 'en' && enTranslations['seo.title'] ? enTranslations['seo.title'] : idTitle;
+
+          nodes.forEach(function (el) {
+            var key = el.getAttribute('data-i18n');
+            if (!key) return;
+            if (lang === 'en' && enTranslations[key]) {
+              el.textContent = enTranslations[key];
+            } else if (el.dataset.i18nId !== undefined) {
+              el.textContent = el.dataset.i18nId;
+            }
+          });
+
+          syncLangButtons(lang);
+          window.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
+        }
+
+        var initialLang = document.documentElement.dataset.lang === 'en' ? 'en' : 'id';
+        applyLanguage(initialLang);
+
+        document.addEventListener('click', function (event) {
+          var target = event.target;
+          if (!(target instanceof Element)) return;
+          var btn = target.closest('[data-lang-toggle]');
+          if (!btn) return;
+
+          var next = document.documentElement.dataset.lang === 'en' ? 'id' : 'en';
+          try {
+            localStorage.setItem('lang', next);
+          } catch (e) {}
+          applyLanguage(next);
+        });
+      })();
+    </script>
 
     <script is:inline>
       (function () {

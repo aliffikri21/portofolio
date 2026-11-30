@@ -1,11 +1,12 @@
 ---
 import { profile } from '../data/profile';
 import ThemeToggle from './ThemeToggle.astro';
+import LangToggle from './LangToggle.astro';
 
 const navItems = [
-  { label: 'Karya', href: '#karya' },
-  { label: 'Tentang', href: '#tentang' },
-  { label: 'Kontak', href: '#kontak' },
+  { label: 'Karya', href: '#karya', i18nKey: 'nav.work' },
+  { label: 'Tentang', href: '#tentang', i18nKey: 'nav.about' },
+  { label: 'Kontak', href: '#kontak', i18nKey: 'nav.contact' },
 ];
 
 const hasAvatar = profile.avatar.src.trim().length > 0;
@@ -45,6 +46,7 @@ const hasAvatar = profile.avatar.src.trim().length > 0;
           navItems.map((item) => (
             <a
               href={item.href}
+              data-i18n={item.i18nKey}
               class="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
             >
               {item.label}
@@ -52,15 +54,16 @@ const hasAvatar = profile.avatar.src.trim().length > 0;
           ))
         }
       </nav>
-      <div class="ml-1">
+      <div class="ml-1 flex items-center gap-2">
+        <LangToggle />
         <ThemeToggle />
       </div>
     </div>
 
-    <!-- Mobile role badge in top bar (navigation lives in bottom dock) -->
-    <span class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-[11px] font-semibold text-[var(--text-muted)] sm:hidden">
-      Portfolio
-    </span>
+    <!-- Mobile language toggle in top bar (section navigation lives in bottom dock) -->
+    <div class="sm:hidden">
+      <LangToggle />
+    </div>
   </div>
 
   <!-- Subtle scroll progress indicator -->
@@ -113,7 +116,7 @@ const hasAvatar = profile.avatar.src.trim().length > 0;
           <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
         </svg>
       </span>
-      <span class="text-[11px] font-semibold leading-none text-[var(--text-muted)]">Home</span>
+      <span data-i18n="nav.home" class="text-[11px] font-semibold leading-none text-[var(--text-muted)]">Home</span>
     </a>
 
     <a
@@ -140,7 +143,7 @@ const hasAvatar = profile.avatar.src.trim().length > 0;
           <rect width="7" height="7" x="3" y="14" rx="1" />
         </svg>
       </span>
-      <span class="text-[11px] font-semibold leading-none text-[var(--text-muted)]">Karya</span>
+      <span data-i18n="nav.work" class="text-[11px] font-semibold leading-none text-[var(--text-muted)]">Karya</span>
     </a>
 
     <a
@@ -165,7 +168,7 @@ const hasAvatar = profile.avatar.src.trim().length > 0;
           <path d="M20 21a8 8 0 0 0-16 0" />
         </svg>
       </span>
-      <span class="text-[11px] font-semibold leading-none text-[var(--text-muted)]">Tentang</span>
+      <span data-i18n="nav.about" class="text-[11px] font-semibold leading-none text-[var(--text-muted)]">Tentang</span>
     </a>
 
     <a
@@ -190,7 +193,7 @@ const hasAvatar = profile.avatar.src.trim().length > 0;
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
         </svg>
       </span>
-      <span class="text-[11px] font-semibold leading-none text-[var(--text-muted)]">Kontak</span>
+      <span data-i18n="nav.contact" class="text-[11px] font-semibold leading-none text-[var(--text-muted)]">Kontak</span>
     </a>
 
     <span class="mx-1 h-9 w-px bg-[var(--border-subtle)]" aria-hidden="true"></span>
