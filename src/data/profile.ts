@@ -28,6 +28,10 @@ export interface ProfileData {
     program: string;
     institution: string;
   };
+  educationHistory: {
+    program: string;
+    institution: string;
+  }[];
   avatar: {
     /** Isi dengan path gambar di `/public/images/...` jika foto profil sudah tersedia. */
     src: string;
@@ -99,6 +103,16 @@ export const profile: ProfileData = {
     program: 'D4 Teknologi Rekayasa Multimedia',
     institution: 'Politeknik Dewantara',
   },
+  educationHistory: [
+    {
+      program: 'D4 Teknologi Rekayasa Multimedia',
+      institution: 'Politeknik Dewantara',
+    },
+    {
+      program: 'Teknik Komputer dan Jaringan',
+      institution: 'SMK Negeri 1 Palopo',
+    },
+  ],
   avatar: {
     src: '/images/alip-profile.webp',
     alt: 'Foto profil Alif Fikri',

@@ -83,6 +83,7 @@ export const enTranslations: Record<string, string> = {
     'That same curiosity now guides my work at the intersection of web development, interface design, and multimedia to create practical digital products that feel clean, clear, and comfortable to use.',
   'about.edu.label': 'Education',
   'about.edu.program': 'D4 Multimedia Engineering Technology',
+  'about.edu.program.1': 'Computer and Network Engineering',
   'about.skills.cat.2': 'Database & Systems',
   'about.skills.cat.3': 'Multimedia Project Experience',
 

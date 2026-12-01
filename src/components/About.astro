@@ -100,10 +100,21 @@ const skillGroupAccents = [
         <span data-i18n="about.edu.label" class="inline-block rounded-full bg-[var(--accent-yellow)] px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-[var(--accent-ink)] uppercase">
           Pendidikan
         </span>
-        <p data-i18n="about.edu.program" class="mt-2.5 text-base font-bold text-[var(--text-primary)]">
-          {profile.education.program}
-        </p>
-        <p class="text-sm text-[var(--text-muted)]">{profile.education.institution}</p>
+        <div class="mt-2.5 space-y-3">
+          {
+            profile.educationHistory.map((edu, eduIdx) => (
+              <div class={eduIdx > 0 ? 'border-t border-[var(--border-subtle)] pt-3' : ''}>
+                <p
+                  data-i18n={eduIdx === 0 ? 'about.edu.program' : `about.edu.program.${eduIdx}`}
+                  class="text-base font-bold text-[var(--text-primary)]"
+                >
+                  {edu.program}
+                </p>
+                <p class="text-sm text-[var(--text-muted)]">{edu.institution}</p>
+              </div>
+            ))
+          }
+        </div>
       </div>
     </div>
 
