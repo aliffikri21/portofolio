@@ -137,13 +137,11 @@ const categoryColors: Record<DesignCategory, string> = {
         data-design-track
         tabindex="0"
         aria-label="Galeri karya desain grafis"
-        class="horizontal-scroll flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 scroll-smooth focus-visible:outline-none"
+        class="horizontal-scroll flex snap-x snap-proximity gap-5 overflow-x-auto overscroll-x-contain pb-4 focus-visible:outline-none"
       >
         {designs.map((item, index) => {
           return (
             <article
-              data-reveal="scale"
-              data-reveal-delay={String((index % 3) + 1)}
               data-design-card
               data-category={item.category}
               class="editorial-card flex w-[78%] shrink-0 snap-start flex-col overflow-hidden p-4 sm:w-[270px] md:w-[290px]"
@@ -152,7 +150,10 @@ const categoryColors: Record<DesignCategory, string> = {
                 <img
                   src={item.imageSrc}
                   alt={item.imageAlt}
-                  loading="lazy"
+                  width="800"
+                  height="1000"
+                  loading={index < 4 ? 'eager' : 'lazy'}
+                  decoding="async"
                   class="aspect-[4/5] w-full object-cover object-center transition-transform duration-300 hover:scale-[1.03]"
                 />
               </div>

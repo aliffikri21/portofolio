@@ -260,9 +260,13 @@ const ogImageUrl = canonicalUrl
             if (event.ctrlKey || event.metaKey) return;
 
             var el = event.target instanceof Element ? event.target : null;
+            var isHorizontalTrackScroll =
+              el &&
+              el.closest('[data-design-track]') &&
+              Math.abs(event.deltaX) > Math.abs(event.deltaY);
             if (
               el &&
-              (el.closest('[data-design-track]') ||
+              (isHorizontalTrackScroll ||
                 el.closest('#project-lightbox') ||
                 el.closest('#chat-assistant-panel'))
             ) {
