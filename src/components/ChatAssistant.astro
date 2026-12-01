@@ -195,14 +195,14 @@ const designCount = designs.length;
     function buildReply(query, lang) {
       var q = query.toLowerCase();
 
-      if (/siapa|profil|tentang|kuliah|kampus|pendidikan|who|about|education|alif/.test(q)) {
+      if (/siapa|profil|tentang|kuliah|kampus|pendidikan|smk|who|about|education|alif/.test(q)) {
         return lang === 'en'
           ? {
-              text: 'Alif Fikri is a Multimedia / Web Developer pursuing a D4 in Multimedia Engineering Technology at Politeknik Dewantara. He focuses on web development, interface design, multimedia, and practical digital products.',
+              text: 'Alif Fikri (born in Palopo, Jan 21, 2004) is a Multimedia / Web Developer, an alumnus of SMK Negeri 1 Palopo (Computer & Network Engineering), and currently pursuing a D4 in Multimedia Engineering Technology at Politeknik Dewantara. His interests cover Web Dev, UI Design, Multimedia, Digital Products, Social Media Creative, and AI Research.',
               links: [{ label: 'Go to About', href: '#tentang' }],
             }
           : {
-              text: 'Alif Fikri adalah Multimedia / Web Developer yang menempuh D4 Teknologi Rekayasa Multimedia di Politeknik Dewantara. Fokusnya ada pada pengembangan web, desain antarmuka, multimedia, dan produk digital praktis.',
+              text: 'Alif Fikri (lahir di Palopo, 21 Jan 2004) adalah Multimedia / Web Developer lulusan SMK Negeri 1 Palopo (Teknik Komputer dan Jaringan) yang kini menempuh D4 Teknologi Rekayasa Multimedia di Politeknik Dewantara. Minatnya meliputi Web Dev, UI Design, Multimedia, Digital Products, Social Media Creative, dan AI Research.',
               links: [{ label: 'Lihat Tentang', href: '#tentang' }],
             };
       }
@@ -258,11 +258,11 @@ const designCount = designs.length;
       if (/skill|keahlian|tech|stack|tools|bahasa|framework/.test(q)) {
         return lang === 'en'
           ? {
-              text: 'Tools & Technologies: HTML, CSS, JavaScript, PHP, Laravel, Next.js, Tailwind CSS, Bootstrap, Figma, MySQL/MariaDB, Linux, plus Python, OpenCV, and MediaPipe from multimedia project experience.',
+              text: 'Tools & Technologies: HTML, CSS, JavaScript, PHP, Laravel, Next.js, Tailwind CSS, Bootstrap, Visual Studio Code, Figma, Adobe Photoshop, MySQL/MariaDB, Linux, Cisco Packet Tracer, CapCut, plus Python, OpenCV, and MediaPipe.',
               links: [{ label: 'See Skills', href: '#tentang' }],
             }
           : {
-              text: 'Tools & Technologies yang digunakan: HTML, CSS, JavaScript, PHP, Laravel, Next.js, Tailwind CSS, Bootstrap, Figma, MySQL/MariaDB, Linux, serta Python, OpenCV, dan MediaPipe.',
+              text: 'Tools & Technologies yang digunakan: HTML, CSS, JavaScript, PHP, Laravel, Next.js, Tailwind CSS, Bootstrap, Visual Studio Code, Figma, Adobe Photoshop, MySQL/MariaDB, Linux, Cisco Packet Tracer, CapCut, serta Python, OpenCV, dan MediaPipe.',
               links: [{ label: 'Lihat Keahlian', href: '#tentang' }],
             };
       }
